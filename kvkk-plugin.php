@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SEM GRUP KVKK Uyumluluk Eklentisi
  * Description: Helps Turkish tourism sites publish KVKK (privacy) texts, cookie policy, cancellation terms, sustainability statement, and general sales terms via shortcodes, optional linked pages, a cookie notice bar, and a consent checkbox.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Author: SEM GRUP - Şafak TOPALLAR
  * Author URI: https://www.semgrup.com
  * License: GPLv2 or later
@@ -28,7 +28,7 @@ class KVKK_Plugin {
     /** Çerez bandı için kullanılan cookie adı. */
     const COOKIE_NAME = 'kvkk_cookie_consent';
     /** Eklenti sürümü (asset cache-busting için de kullanılır). */
-    const VERSION = '1.0.3';
+    const VERSION = '1.0.4';
 
     /** Desteklenen diller: kod => etiket (filter ile genişletilebilir). */
     public static function get_available_languages() {

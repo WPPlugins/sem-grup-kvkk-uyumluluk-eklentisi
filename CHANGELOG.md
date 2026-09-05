@@ -1,5 +1,8 @@
 ## Değişiklik Günlüğü
 
+### 1.0.4
+- **Paketleme hatası düzeltildi:** 1.0.0-1.0.3 sürümlerinde `assets` klasörü (kvkk-plugin.css + kvkk-plugin.js) pakete dahil edilmemişti. Sonuç: çerez bandı stilsiz görünüyordu ve "Kabul Ediyorum" butonu çerezi kaydetmediği için banner hiç kapanmıyordu. Dosyalar artık pakete dahil.
+
 ### 1.0.3
 - WordPress.org geri bildirimi: `readme.txt` açıklama/kurulum/SSS İngilizce; tüm çeviri fonksiyonlarında text domain eklenti slug’ı ile eşlendi; ayarlar sayfası slug’ı güncellendi.
 - Zip içinde `screenshot-*.jpg` dosyaları olmamalı (onay sonrası SVN üzerinden yüklenir).

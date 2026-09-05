@@ -5,7 +5,7 @@ Tags: privacy, cookies, compliance, kvkk, tourism
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,9 @@ No. Defaults are placeholders only. You must supply your own content and obtain 
 
 == Changelog ==
 
+= 1.0.4 =
+* Fixed: the `assets` directory (cookie banner CSS and JS) was missing from the packaged plugin, so the cookie notice bar rendered unstyled and the accept button did not persist consent. The assets are now included in the package.
+
 = 1.0.3 =
 * readme.txt description, installation, and FAQ translated to English (WordPress.org requirement).
 * All gettext strings use the plugin slug as text domain; settings screen slug aligned with the plugin slug.
@@ -75,6 +78,9 @@ No. Defaults are placeholders only. You must supply your own content and obtain 
 * Initial release: shortcodes, cookie bar, consent checkbox, settings UI.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Important packaging fix: 1.0.0-1.0.3 releases were missing the assets folder, so the cookie banner had no styling and the accept button did not save consent. Update to restore both.
 
 = 1.0.3 =
 WordPress.org compliance update: English readme, text domain alignment, and packaging notes. Please re-save settings once if your admin URL for the settings page changed.
