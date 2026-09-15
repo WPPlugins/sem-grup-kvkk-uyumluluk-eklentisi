@@ -5,7 +5,7 @@ Tags: privacy, cookies, compliance, kvkk, tourism
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,10 @@ This plugin helps Turkish hotels and tourism sites surface common legal and info
 **Important**
 
 This plugin does not provide legal services. Have your texts reviewed by qualified counsel.
+
+= Looking for more? =
+
+A separate, licensed Pro add-on ("SEM GRUP KVKK Uyumluluk Eklentisi Pro") is available with granular cookie consent (accept/reject/manage), script blocking until consent, an encrypted consent log wired into WordPress's privacy tools, and a KVKK data-request form with 30-day SLA tracking. See [semgrup.com](https://semgrup.com/temalar-eklentiler/sem-grup-kvkk-uyumluluk-eklentisi-pro-surum/) for details. This plugin remains fully functional on its own without it.
 
 == Installation ==
 
@@ -48,12 +52,19 @@ Polylang (`pll_current_language`) and WPML (`ICL_LANGUAGE_CODE` / `wpml_current_
 
 No. Defaults are placeholders only. You must supply your own content and obtain professional legal review.
 
+= Is there a paid Pro version? =
+
+Yes. "SEM GRUP KVKK Uyumluluk Eklentisi Pro" is a separate, licensed add-on with granular consent, script blocking, an encrypted consent log, and a KVKK data-request workflow. It is not distributed on WordPress.org — see https://semgrup.com/temalar-eklentiler/sem-grup-kvkk-uyumluluk-eklentisi-pro-surum/ for details.
+
 == Screenshots ==
 
 1. Settings screen with text fields and language selector.
 2. Cookie notice bar on the front end.
 
 == Changelog ==
+
+= 1.0.5 =
+* Added a "Pro Sürüm" link to this plugin's row on the Plugins screen, pointing to the separate, licensed Pro add-on. No change to this plugin's own functionality.
 
 = 1.0.4 =
 * Fixed: the `assets` directory (cookie banner CSS and JS) was missing from the packaged plugin, so the cookie notice bar rendered unstyled and the accept button did not persist consent. The assets are now included in the package.
