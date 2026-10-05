@@ -3,13 +3,13 @@ Contributors: semgrup, safaktopallar
 Donate link: https://www.semgrup.com
 Tags: privacy, cookies, compliance, kvkk, tourism
 Requires at least: 5.8
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Publish KVKK-related texts (privacy notice, cookie policy, cancellation rules, sustainability, general sales terms) using shortcodes, optional WordPress pages, a cookie notice bar, and a consent checkbox.
+KVKK texts (privacy notice, cookie policy, cancellation, sustainability, sales terms) via shortcodes or pages, a cookie bar and a consent checkbox.
 
 == Description ==
 
@@ -29,7 +29,7 @@ This plugin does not provide legal services. Have your texts reviewed by qualifi
 
 = Looking for more? =
 
-A separate, licensed Pro add-on ("SEM GRUP KVKK Uyumluluk Eklentisi Pro") is available with granular cookie consent (accept/reject/manage), script blocking until consent, an encrypted consent log wired into WordPress's privacy tools, and a KVKK data-request form with 30-day SLA tracking. See [semgrup.com](https://semgrup.com/temalar-eklentiler/sem-grup-kvkk-uyumluluk-eklentisi-pro-surum/) for details. This plugin remains fully functional on its own without it.
+A paid Pro edition ("SEM GRUP KVKK Uyumluluk Eklentisi Pro") adds granular cookie consent (accept/reject/manage), script and map/video blocking until consent, Contact Form 7 consent, an encrypted consent log wired into WordPress's privacy tools, and a KVKK data-request form with 30-day SLA tracking. It is not a separate add-on: it is an in-place upgrade of this same plugin. You upload the Pro ZIP over this plugin (Plugins → Add New → Upload Plugin → "Replace current with uploaded") and your existing settings are kept. See [semgrup.com](https://semgrup.com/temalar-eklentiler/sem-grup-kvkk-uyumluluk-eklentisi-pro-surum/) for details. This plugin remains fully functional on its own without it.
 
 == Installation ==
 
@@ -54,7 +54,7 @@ No. Defaults are placeholders only. You must supply your own content and obtain 
 
 = Is there a paid Pro version? =
 
-Yes. "SEM GRUP KVKK Uyumluluk Eklentisi Pro" is a separate, licensed add-on with granular consent, script blocking, an encrypted consent log, and a KVKK data-request workflow. It is not distributed on WordPress.org — see https://semgrup.com/temalar-eklentiler/sem-grup-kvkk-uyumluluk-eklentisi-pro-surum/ for details.
+Yes. "SEM GRUP KVKK Uyumluluk Eklentisi Pro" is the paid edition of this same plugin, with granular consent, script and map blocking, an encrypted consent log, Contact Form 7 support, and a KVKK data-request workflow. It installs over this plugin as an in-place upgrade (you do not run both), and your settings carry over. It is not distributed on WordPress.org — see https://semgrup.com/temalar-eklentiler/sem-grup-kvkk-uyumluluk-eklentisi-pro-surum/ for details.
 
 == Screenshots ==
 
@@ -62,6 +62,13 @@ Yes. "SEM GRUP KVKK Uyumluluk Eklentisi Pro" is a separate, licensed add-on with
 2. Cookie notice bar on the front end.
 
 == Changelog ==
+
+= 1.0.6 =
+* Fixed: on a fresh install, the very first "Save Changes" could wipe the text fields, leaving the cookie bar and consent checkbox blank. Fields are now kept, and blank texts fall back to the defaults.
+* Changed the default cookie bar text: it no longer says that continuing to browse means consent (implied consent is not valid under the KVKK Board's cookie guidance).
+* Changed the default consent checkbox text to a privacy-notice acknowledgement ("Aydınlatma Metni'ni okudum."). The settings screen now notes that real explicit consent (for example marketing permission) needs a separate checkbox. Stored copies of the old default texts are replaced automatically; custom texts are untouched.
+* Clarified in this readme that the Pro edition is an in-place upgrade of this plugin, not a separate add-on.
+* Code: output escaping in the settings screen (Plugin Check), tested up to WordPress 7.1.
 
 = 1.0.5 =
 * Added a "Pro Sürüm" link to this plugin's row on the Plugins screen, pointing to the separate, licensed Pro add-on. No change to this plugin's own functionality.
@@ -89,6 +96,9 @@ Yes. "SEM GRUP KVKK Uyumluluk Eklentisi Pro" is a separate, licensed add-on with
 * Initial release: shortcodes, cookie bar, consent checkbox, settings UI.
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+Fixes texts being wiped on the first save and replaces the default cookie bar / checkbox texts with KVKK-compliant wording. Please review your cookie bar text after updating.
 
 = 1.0.4 =
 Important packaging fix: 1.0.0-1.0.3 releases were missing the assets folder, so the cookie banner had no styling and the accept button did not save consent. Update to restore both.

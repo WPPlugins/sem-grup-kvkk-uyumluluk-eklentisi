@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SEM GRUP KVKK Uyumluluk Eklentisi
  * Description: Helps Turkish tourism sites publish KVKK (privacy) texts, cookie policy, cancellation terms, sustainability statement, and general sales terms via shortcodes, optional linked pages, a cookie notice bar, and a consent checkbox.
- * Version: 1.0.5
+ * Version: 1.0.6
  * Author: SEM GRUP - Şafak TOPALLAR
  * Author URI: https://www.semgrup.com
  * License: GPLv2 or later
@@ -28,7 +28,7 @@ class KVKK_Plugin {
     /** Çerez bandı için kullanılan cookie adı. */
     const COOKIE_NAME = 'kvkk_cookie_consent';
     /** Eklenti sürümü (asset cache-busting için de kullanılır). */
-    const VERSION = '1.0.5';
+    const VERSION = '1.0.6';
 
     /** Desteklenen diller: kod => etiket (filter ile genişletilebilir). */
     public static function get_available_languages() {
@@ -50,7 +50,7 @@ class KVKK_Plugin {
             return ICL_LANGUAGE_CODE;
         }
         if (has_filter('wpml_current_language')) {
-            $lang = apply_filters('wpml_current_language', null);
+            $lang = apply_filters('wpml_current_language', null); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML'in kendi filtresi.
             if (is_string($lang) && $lang !== '') {
                 return $lang;
             }
@@ -61,8 +61,8 @@ class KVKK_Plugin {
 
     /** Admin panelde düzenlenen dili döndürür (üstteki dil seçim kutusuna göre). */
     public function get_editing_language() {
-        if (is_admin() && isset($_REQUEST['kvkk_lang']) && is_string($_REQUEST['kvkk_lang'])) {
-            $requested = sanitize_text_field(wp_unslash($_REQUEST['kvkk_lang']));
+        if (is_admin() && isset($_REQUEST['kvkk_lang']) && is_string($_REQUEST['kvkk_lang'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- yalnız hangi dil sekmesinin gösterileceğini seçer, durum değiştirmez.
+            $requested = sanitize_text_field(wp_unslash($_REQUEST['kvkk_lang'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- bkz. üst satır.
             $languages = self::get_available_languages();
             if (isset($languages[$requested])) {
                 return $requested;
@@ -197,8 +197,8 @@ class KVKK_Plugin {
         return [
             'aydinlatma_metni' => __('Buraya KVKK aydınlatma metninizi girin.', 'sem-grup-kvkk-uyumluluk-eklentisi'),
             'aydinlatma_page_id' => 0,
-            'cookie_banner_text' => __('Bu site çerez kullanmaktadır. Devam ederek çerez kullanımını kabul etmiş olursunuz.', 'sem-grup-kvkk-uyumluluk-eklentisi'),
-            'checkbox_label' => __('Kişisel verilerimin KVKK kapsamında işlenmesini kabul ediyorum.', 'sem-grup-kvkk-uyumluluk-eklentisi'),
+            'cookie_banner_text' => __('Sitemizde zorunlu çerezleri ve onayınız hâlinde diğer çerezleri kullanıyoruz.', 'sem-grup-kvkk-uyumluluk-eklentisi'),
+            'checkbox_label' => __('Aydınlatma Metni\'ni okudum.', 'sem-grup-kvkk-uyumluluk-eklentisi'),
             'checkbox_required' => 'yes',
             'enable_cookie_banner' => 1,
             'gizlilik_politikasi' => __('Buraya gizlilik politikanızı girin.', 'sem-grup-kvkk-uyumluluk-eklentisi'),
@@ -216,7 +216,7 @@ class KVKK_Plugin {
 
     /** Dil bilgisi olmadan eski format (tek dil) – güncellemede içerik silinmesin diye korunur. */
     public function is_legacy_storage($raw) {
-        return is_array($raw) && !isset($raw['locales']) && !isset($raw['default_locale']);
+        return is_array($raw) && $raw !== [] && !isset($raw['locales']) && !isset($raw['default_locale']);
     }
 
     /**
@@ -228,7 +228,7 @@ class KVKK_Plugin {
         $raw = get_option(self::OPTION_NAME, []);
 
         if ($this->is_legacy_storage($raw)) {
-            return wp_parse_args($raw, $defaults);
+            return $this->replace_outdated_defaults(wp_parse_args($raw, $defaults));
         }
 
         if ($locale === null) {
@@ -238,44 +238,116 @@ class KVKK_Plugin {
         $default_locale = isset($raw['default_locale']) && $raw['default_locale'] !== '' ? $raw['default_locale'] : 'tr';
         $fallback = isset($locales[$default_locale]) ? $locales[$default_locale] : [];
         $for_locale = isset($locales[$locale]) ? $locales[$locale] : $fallback;
-        return wp_parse_args($for_locale, $defaults);
+        $merged = wp_parse_args($for_locale, $defaults);
+
+        /*
+         * wp_parse_args() yalnız eksik anahtarları tamamlar. 1.0.5'teki ilk-kayıt
+         * hatası alanları boş string olarak bıraktığı için bant ve onay kutusu
+         * kalıcı olarak boş görünüyordu. Boş metni de "girilmemiş" say,
+         * varsayılana dön.
+         */
+        foreach ($defaults as $key => $default_value) {
+            if (is_string($default_value) && $default_value !== '' && isset($merged[$key]) && $merged[$key] === '') {
+                $merged[$key] = $default_value;
+            }
+        }
+
+        return $this->replace_outdated_defaults($merged);
+    }
+
+    /**
+     * Eski sürümlerin varsayılan metinleri hukuken sorunluydu: çerez bandı
+     * örtülü rıza ("devam ederek kabul etmiş olursunuz"), onay kutusu ise
+     * gereksiz açık rıza istiyordu. Ayar formu varsayılanla dolu geldiği için
+     * bu metinler çoğu sitede olduğu gibi kaydedildi. Kayıtlı değer eski
+     * varsayılanla birebir aynıysa güncel metni göster; yöneticinin kendi
+     * yazdığı metne dokunma.
+     */
+    public function replace_outdated_defaults($settings) {
+        $defaults = $this->get_default_settings();
+        $outdated = [
+            'cookie_banner_text' => 'Bu site çerez kullanmaktadır. Devam ederek çerez kullanımını kabul etmiş olursunuz.',
+            'checkbox_label' => 'Kişisel verilerimin KVKK kapsamında işlenmesini kabul ediyorum.',
+        ];
+        foreach ($outdated as $key => $old_text) {
+            if (isset($settings[$key]) && is_string($settings[$key]) && trim($settings[$key]) === $old_text) {
+                $settings[$key] = $defaults[$key];
+            }
+        }
+        return $settings;
+    }
+
+    /**
+     * Tek bir dilin alanlarını temizler. Gönderilmeyen metin/sayfa alanları
+     * $existing içindeki değeri korur (boşa yazılmaz); onay kutuları ise
+     * işaretli değilken hiç gönderilmediği için yalnızca $input'tan okunur.
+     */
+    public function sanitize_locale_values($input, $existing = []) {
+        $input = is_array($input) ? $input : [];
+        $existing = is_array($existing) ? $existing : [];
+        $html_fields = ['aydinlatma_metni', 'gizlilik_politikasi', 'iptal_iade_politikasi', 'cerez_politikasi', 'surdurulebilirlik', 'genel_satis_sozlesmesi'];
+        $text_fields = ['cookie_banner_text', 'checkbox_label'];
+        $page_fields = ['aydinlatma_page_id', 'gizlilik_page_id', 'iptal_page_id', 'cerez_page_id', 'surdurulebilirlik_page_id', 'genel_sozlesme_page_id'];
+
+        $one = [];
+        foreach ($html_fields as $key) {
+            $value = isset($input[$key]) ? $input[$key] : (isset($existing[$key]) ? $existing[$key] : '');
+            $one[$key] = wp_kses_post((string) $value);
+        }
+        foreach ($text_fields as $key) {
+            $value = isset($input[$key]) ? $input[$key] : (isset($existing[$key]) ? $existing[$key] : '');
+            $one[$key] = sanitize_text_field((string) $value);
+        }
+        foreach ($page_fields as $key) {
+            $value = isset($input[$key]) ? $input[$key] : (isset($existing[$key]) ? $existing[$key] : 0);
+            $one[$key] = (int) $value;
+        }
+        $one['checkbox_required'] = (isset($input['checkbox_required']) && $input['checkbox_required'] === 'no') ? 'no' : 'yes';
+        $one['enable_cookie_banner'] = !empty($input['enable_cookie_banner']) ? 1 : 0;
+        return $one;
     }
 
     public function sanitize_settings($input) {
-        $lang = isset($input['kvkk_lang']) && is_string($input['kvkk_lang']) ? sanitize_text_field($input['kvkk_lang']) : $this->get_current_language();
+        $input = is_array($input) ? $input : [];
         $languages = self::get_available_languages();
+
+        /*
+         * Seçenek veritabanında henüz yokken (ilk kayıt) WordPress update_option()
+         * → add_option() zincirinde bu filtreyi İKİ KEZ çalıştırır; ikinci
+         * çağrıya bu fonksiyonun kendi çıktısı (locales/default_locale) gelir.
+         * Onu form verisi sanıp yeniden kurmak tüm alanları boşaltıyordu
+         * (1.0.5: "Kaydet'e basınca içerik silindi"). İşlenmiş yapıyı tanı,
+         * her dili yeniden temizleyerek olduğu gibi koru.
+         */
+        if (isset($input['locales']) && is_array($input['locales']) && !isset($input['kvkk_lang'])) {
+            $clean = [];
+            foreach ($input['locales'] as $code => $values) {
+                if (isset($languages[$code]) && is_array($values)) {
+                    $clean[$code] = $this->sanitize_locale_values($values, $values);
+                }
+            }
+            $default_locale = isset($input['default_locale']) && is_string($input['default_locale']) && isset($languages[$input['default_locale']]) ? $input['default_locale'] : array_key_first($languages);
+            return ['locales' => $clean, 'default_locale' => $default_locale];
+        }
+
+        $lang = isset($input['kvkk_lang']) && is_string($input['kvkk_lang']) ? sanitize_text_field($input['kvkk_lang']) : $this->get_current_language();
         if (!isset($languages[$lang])) {
             $lang = array_key_first($languages);
         }
 
-        $one = [];
-        $one['aydinlatma_metni'] = isset($input['aydinlatma_metni']) ? wp_kses_post($input['aydinlatma_metni']) : '';
-        $one['aydinlatma_page_id'] = isset($input['aydinlatma_page_id']) ? (int) $input['aydinlatma_page_id'] : 0;
-        $one['cookie_banner_text'] = isset($input['cookie_banner_text']) ? sanitize_text_field($input['cookie_banner_text']) : '';
-        $one['checkbox_label'] = isset($input['checkbox_label']) ? sanitize_text_field($input['checkbox_label']) : '';
-        $one['checkbox_required'] = (isset($input['checkbox_required']) && $input['checkbox_required'] === 'no') ? 'no' : 'yes';
-        $one['enable_cookie_banner'] = !empty($input['enable_cookie_banner']) ? 1 : 0;
-        $one['gizlilik_politikasi'] = isset($input['gizlilik_politikasi']) ? wp_kses_post($input['gizlilik_politikasi']) : '';
-        $one['gizlilik_page_id'] = isset($input['gizlilik_page_id']) ? (int) $input['gizlilik_page_id'] : 0;
-        $one['iptal_iade_politikasi'] = isset($input['iptal_iade_politikasi']) ? wp_kses_post($input['iptal_iade_politikasi']) : '';
-        $one['iptal_page_id'] = isset($input['iptal_page_id']) ? (int) $input['iptal_page_id'] : 0;
-        $one['cerez_politikasi'] = isset($input['cerez_politikasi']) ? wp_kses_post($input['cerez_politikasi']) : '';
-        $one['cerez_page_id'] = isset($input['cerez_page_id']) ? (int) $input['cerez_page_id'] : 0;
-        $one['surdurulebilirlik'] = isset($input['surdurulebilirlik']) ? wp_kses_post($input['surdurulebilirlik']) : '';
-        $one['surdurulebilirlik_page_id'] = isset($input['surdurulebilirlik_page_id']) ? (int) $input['surdurulebilirlik_page_id'] : 0;
-        $one['genel_satis_sozlesmesi'] = isset($input['genel_satis_sozlesmesi']) ? wp_kses_post($input['genel_satis_sozlesmesi']) : '';
-        $one['genel_sozlesme_page_id'] = isset($input['genel_sozlesme_page_id']) ? (int) $input['genel_sozlesme_page_id'] : 0;
-
         $raw = get_option(self::OPTION_NAME, []);
+        $raw = is_array($raw) ? $raw : [];
         if ($this->is_legacy_storage($raw)) {
-            $default_locale = array_key_first($languages);
+            // Eski tek-dil içerik sitenin kendi diliyle girilmişti; listedeki ilk dile değil o dile taşı.
+            $site_lang = $this->get_current_language();
+            $default_locale = isset($languages[$site_lang]) ? $site_lang : array_key_first($languages);
             $raw = [
                 'locales' => [$default_locale => $raw],
                 'default_locale' => $default_locale,
             ];
         }
         $locales = isset($raw['locales']) && is_array($raw['locales']) ? $raw['locales'] : [];
-        $locales[$lang] = $one;
+        $locales[$lang] = $this->sanitize_locale_values($input, isset($locales[$lang]) ? $locales[$lang] : []);
         $raw['locales'] = $locales;
         if (empty($raw['default_locale'])) {
             $raw['default_locale'] = array_key_first(self::get_available_languages());
@@ -296,10 +368,10 @@ class KVKK_Plugin {
             </label><br />
             <?php
             wp_dropdown_pages([
-                'name' => self::OPTION_NAME . '[aydinlatma_page_id]',
+                'name' => esc_attr(self::OPTION_NAME . '[aydinlatma_page_id]'),
                 'id' => 'kvkk_aydinlatma_page',
                 'selected' => isset($settings['aydinlatma_page_id']) ? (int) $settings['aydinlatma_page_id'] : 0,
-                'show_option_none' => __('— Bu alandaki metni kullan —', 'sem-grup-kvkk-uyumluluk-eklentisi'),
+                'show_option_none' => esc_html__('— Bu alandaki metni kullan —', 'sem-grup-kvkk-uyumluluk-eklentisi'),
                 'option_none_value' => 0,
             ]);
             ?>
@@ -332,6 +404,8 @@ class KVKK_Plugin {
                class="regular-text" />
         <p class="description">
             <?php esc_html_e('Formlarda kullanılacak KVKK onay kutusunun varsayılan metni.', 'sem-grup-kvkk-uyumluluk-eklentisi'); ?>
+            <br />
+            <?php esc_html_e('Bu kutu aydınlatmanın okunduğunu teyit eder. Pazarlama izni gibi gerçekten açık rıza gereken durumlar için ayrı bir kutu kullanın.', 'sem-grup-kvkk-uyumluluk-eklentisi'); ?>
         </p>
         <?php
     }
@@ -373,10 +447,10 @@ class KVKK_Plugin {
             </label><br />
             <?php
             wp_dropdown_pages([
-                'name' => self::OPTION_NAME . '[gizlilik_page_id]',
+                'name' => esc_attr(self::OPTION_NAME . '[gizlilik_page_id]'),
                 'id' => 'kvkk_gizlilik_page',
                 'selected' => isset($settings['gizlilik_page_id']) ? (int) $settings['gizlilik_page_id'] : 0,
-                'show_option_none' => __('— Bu alandaki metni kullan —', 'sem-grup-kvkk-uyumluluk-eklentisi'),
+                'show_option_none' => esc_html__('— Bu alandaki metni kullan —', 'sem-grup-kvkk-uyumluluk-eklentisi'),
                 'option_none_value' => 0,
             ]);
             ?>
@@ -400,10 +474,10 @@ class KVKK_Plugin {
             </label><br />
             <?php
             wp_dropdown_pages([
-                'name' => self::OPTION_NAME . '[iptal_page_id]',
+                'name' => esc_attr(self::OPTION_NAME . '[iptal_page_id]'),
                 'id' => 'kvkk_iptal_page',
                 'selected' => isset($settings['iptal_page_id']) ? (int) $settings['iptal_page_id'] : 0,
-                'show_option_none' => __('— Bu alandaki metni kullan —', 'sem-grup-kvkk-uyumluluk-eklentisi'),
+                'show_option_none' => esc_html__('— Bu alandaki metni kullan —', 'sem-grup-kvkk-uyumluluk-eklentisi'),
                 'option_none_value' => 0,
             ]);
             ?>
@@ -427,10 +501,10 @@ class KVKK_Plugin {
             </label><br />
             <?php
             wp_dropdown_pages([
-                'name' => self::OPTION_NAME . '[cerez_page_id]',
+                'name' => esc_attr(self::OPTION_NAME . '[cerez_page_id]'),
                 'id' => 'kvkk_cerez_page',
                 'selected' => isset($settings['cerez_page_id']) ? (int) $settings['cerez_page_id'] : 0,
-                'show_option_none' => __('— Bu alandaki metni kullan —', 'sem-grup-kvkk-uyumluluk-eklentisi'),
+                'show_option_none' => esc_html__('— Bu alandaki metni kullan —', 'sem-grup-kvkk-uyumluluk-eklentisi'),
                 'option_none_value' => 0,
             ]);
             ?>
@@ -454,10 +528,10 @@ class KVKK_Plugin {
             </label><br />
             <?php
             wp_dropdown_pages([
-                'name' => self::OPTION_NAME . '[surdurulebilirlik_page_id]',
+                'name' => esc_attr(self::OPTION_NAME . '[surdurulebilirlik_page_id]'),
                 'id' => 'kvkk_surdurulebilirlik_page',
                 'selected' => isset($settings['surdurulebilirlik_page_id']) ? (int) $settings['surdurulebilirlik_page_id'] : 0,
-                'show_option_none' => __('— Bu alandaki metni kullan —', 'sem-grup-kvkk-uyumluluk-eklentisi'),
+                'show_option_none' => esc_html__('— Bu alandaki metni kullan —', 'sem-grup-kvkk-uyumluluk-eklentisi'),
                 'option_none_value' => 0,
             ]);
             ?>
@@ -481,10 +555,10 @@ class KVKK_Plugin {
             </label><br />
             <?php
             wp_dropdown_pages([
-                'name' => self::OPTION_NAME . '[genel_sozlesme_page_id]',
+                'name' => esc_attr(self::OPTION_NAME . '[genel_sozlesme_page_id]'),
                 'id' => 'kvkk_genel_sozlesme_page',
                 'selected' => isset($settings['genel_sozlesme_page_id']) ? (int) $settings['genel_sozlesme_page_id'] : 0,
-                'show_option_none' => __('— Bu alandaki metni kullan —', 'sem-grup-kvkk-uyumluluk-eklentisi'),
+                'show_option_none' => esc_html__('— Bu alandaki metni kullan —', 'sem-grup-kvkk-uyumluluk-eklentisi'),
                 'option_none_value' => 0,
             ]);
             ?>
@@ -542,7 +616,7 @@ class KVKK_Plugin {
         if (!empty($settings['aydinlatma_page_id'])) {
             $post = get_post((int) $settings['aydinlatma_page_id']);
             if ($post && $post->post_status === 'publish') {
-                return apply_filters('the_content', $post->post_content);
+                return apply_filters('the_content', $post->post_content); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress çekirdek filtresi (sayfa içeriğini biçimlendirir).
             }
         }
 
@@ -563,7 +637,7 @@ class KVKK_Plugin {
         ob_start();
         ?>
         <label class="kvkk-checkbox">
-            <input type="checkbox" name="<?php echo esc_attr($atts['name']); ?>" <?php echo $required_attr; ?> />
+            <input type="checkbox" name="<?php echo esc_attr($atts['name']); ?>" <?php echo esc_attr($required_attr); ?> />
             <span><?php echo esc_html($atts['label']); ?></span>
         </label>
         <?php
@@ -576,7 +650,7 @@ class KVKK_Plugin {
         if (!empty($settings['gizlilik_page_id'])) {
             $post = get_post((int) $settings['gizlilik_page_id']);
             if ($post && $post->post_status === 'publish') {
-                return apply_filters('the_content', $post->post_content);
+                return apply_filters('the_content', $post->post_content); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress çekirdek filtresi (sayfa içeriğini biçimlendirir).
             }
         }
 
@@ -589,7 +663,7 @@ class KVKK_Plugin {
         if (!empty($settings['iptal_page_id'])) {
             $post = get_post((int) $settings['iptal_page_id']);
             if ($post && $post->post_status === 'publish') {
-                return apply_filters('the_content', $post->post_content);
+                return apply_filters('the_content', $post->post_content); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress çekirdek filtresi (sayfa içeriğini biçimlendirir).
             }
         }
 
@@ -602,7 +676,7 @@ class KVKK_Plugin {
         if (!empty($settings['cerez_page_id'])) {
             $post = get_post((int) $settings['cerez_page_id']);
             if ($post && $post->post_status === 'publish') {
-                return apply_filters('the_content', $post->post_content);
+                return apply_filters('the_content', $post->post_content); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress çekirdek filtresi (sayfa içeriğini biçimlendirir).
             }
         }
 
@@ -615,7 +689,7 @@ class KVKK_Plugin {
         if (!empty($settings['surdurulebilirlik_page_id'])) {
             $post = get_post((int) $settings['surdurulebilirlik_page_id']);
             if ($post && $post->post_status === 'publish') {
-                return apply_filters('the_content', $post->post_content);
+                return apply_filters('the_content', $post->post_content); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress çekirdek filtresi (sayfa içeriğini biçimlendirir).
             }
         }
 
@@ -628,7 +702,7 @@ class KVKK_Plugin {
         if (!empty($settings['genel_sozlesme_page_id'])) {
             $post = get_post((int) $settings['genel_sozlesme_page_id']);
             if ($post && $post->post_status === 'publish') {
-                return apply_filters('the_content', $post->post_content);
+                return apply_filters('the_content', $post->post_content); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress çekirdek filtresi (sayfa içeriğini biçimlendirir).
             }
         }
 

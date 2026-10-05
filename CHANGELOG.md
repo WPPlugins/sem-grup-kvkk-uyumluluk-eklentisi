@@ -1,5 +1,15 @@
 ## Değişiklik Günlüğü
 
+### 1.0.6
+- **Hata:** Temiz kurulumda ilk "Kaydet" metin alanlarını silebiliyordu; çerez bandı ve onay kutusu boş kalıyordu. Alanlar artık korunuyor, boş kalan metinler varsayılana dönüyor.
+- **Varsayılan çerez bandı metni** artık "devam ederek kabul etmiş olursunuz" (örtülü rıza) demiyor.
+- **Varsayılan onay kutusu metni** "Aydınlatma Metni'ni okudum." oldu; ayarlar ekranına "gerçek açık rıza için ayrı kutu" notu eklendi. Eski varsayılan olduğu gibi kayıtlıysa otomatik güncelleniyor; özel metinlere dokunulmuyor.
+- readme: Pro sürümün ayrı bir eklenti değil, bu eklentinin üzerine yüklenen sürümü olduğu açıklandı.
+- Kod: ayarlar ekranında çıktı kaçışları (Plugin Check), WordPress 7.1 ile test edildi.
+
+### 1.0.5
+- Eklentiler listesine "Pro Sürüm" bağlantısı eklendi.
+
 ### 1.0.4
 - **Paketleme hatası düzeltildi:** 1.0.0-1.0.3 sürümlerinde `assets` klasörü (kvkk-plugin.css + kvkk-plugin.js) pakete dahil edilmemişti. Sonuç: çerez bandı stilsiz görünüyordu ve "Kabul Ediyorum" butonu çerezi kaydetmediği için banner hiç kapanmıyordu. Dosyalar artık pakete dahil.
 
