@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SEM GRUP KVKK Uyumluluk Eklentisi 1.0.7\n"
+"Language: tr_TR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: sem-grup-kvkk-uyumluluk-eklentisi\n"
+
+msgid "The free version was not run because KVKK Pro is active. You can deactivate the free version; your settings are kept."
+msgstr "KVKK Pro etkin olduğu için ücretsiz sürüm çalıştırılmadı. Ücretsiz sürümü devre dışı bırakabilirsiniz; ayarlarınız korunur."

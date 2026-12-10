@@ -2,17 +2,55 @@
 /**
  * Plugin Name: SEM GRUP KVKK Uyumluluk Eklentisi
  * Description: Helps Turkish tourism sites publish KVKK (privacy) texts, cookie policy, cancellation terms, sustainability statement, and general sales terms via shortcodes, optional linked pages, a cookie notice bar, and a consent checkbox.
- * Version: 1.0.6
+ * Version: 1.0.7
  * Author: SEM GRUP - Şafak TOPALLAR
  * Author URI: https://www.semgrup.com
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: sem-grup-kvkk-uyumluluk-eklentisi
+ * Domain Path: /languages
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
+
+add_action('init', static function () {
+    // Eklentiyle gelen çeviriler (languages/). WordPress 6.7 öncesinde kendiliğinden yüklenmez.
+    load_plugin_textdomain('sem-grup-kvkk-uyumluluk-eklentisi', false, dirname(plugin_basename(__FILE__)) . '/languages'); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
+});
+
+/*
+ * KVKK Pro ile çakışma koruması.
+ *
+ * Pro (kvkk-uyumluluk-pro) aynı KVKK_Plugin sınıfını tanımlar. Pro etkinse
+ * ücretsiz sürüm hiçbir sınıf/işlev tanımlamaz, yalnız bir uyarı gösterir.
+ * Sınıf bildirimi aşağıda koşulun İÇİNDE olmak zorunda: PHP koşulsuz sınıfı
+ * dosyayı derlerken tanımlar, baştaki bir "return" bunu önleyemez.
+ * Etkin eklenti listesine de bakılır, çünkü Pro her istekte bu dosyadan
+ * önce yüklenmiş olmayabilir.
+ */
+if (
+    defined('KVKK_PRO_VERSION')
+    || preg_grep(
+        '#(^|/)kvkk-uyumluluk-pro\.php$#',
+        array_merge(
+            (array) get_option('active_plugins', []),
+            array_keys((array) get_site_option('active_sitewide_plugins', []))
+        )
+    )
+) :
+
+add_action('admin_notices', static function () {
+    if (!current_user_can('activate_plugins')) {
+        return;
+    }
+    echo '<div class="notice notice-warning is-dismissible"><p>'
+        . esc_html__('The free version was not run because KVKK Pro is active. You can deactivate the free version; your settings are kept.', 'sem-grup-kvkk-uyumluluk-eklentisi')
+        . '</p></div>';
+});
+
+elseif (!class_exists('KVKK_Plugin')) :
 
 /**
  * Ana eklenti sınıfı.
@@ -28,7 +66,7 @@ class KVKK_Plugin {
     /** Çerez bandı için kullanılan cookie adı. */
     const COOKIE_NAME = 'kvkk_cookie_consent';
     /** Eklenti sürümü (asset cache-busting için de kullanılır). */
-    const VERSION = '1.0.6';
+    const VERSION = '1.0.7';
 
     /** Desteklenen diller: kod => etiket (filter ile genişletilebilir). */
     public static function get_available_languages() {
@@ -765,4 +803,6 @@ add_filter('plugin_row_meta', function ($links, $file) {
     }
     return $links;
 }, 10, 2);
+
+endif;
 

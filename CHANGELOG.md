@@ -1,5 +1,11 @@
 ## Değişiklik Günlüğü
 
+### 1.0.7
+- **Hata:** KVKK Pro etkinken ücretsiz sürüm etkinleştirilince ölümcül hata oluşuyordu. Ücretsiz sürüm artık çalışmadan geri çekiliyor ve uyarı gösteriyor.
+- **Hata:** Ücretsiz sürüm silinirken, KVKK Pro kuruluysa ortak ayarlar artık silinmiyor.
+- `languages` klasörü eklendi (yeni uyarının Türkçe çevirisi).
+- WordPress 7.2 ile test edildi.
+
 ### 1.0.6
 - **Hata:** Temiz kurulumda ilk "Kaydet" metin alanlarını silebiliyordu; çerez bandı ve onay kutusu boş kalıyordu. Alanlar artık korunuyor, boş kalan metinler varsayılana dönüyor.
 - **Varsayılan çerez bandı metni** artık "devam ederek kabul etmiş olursunuz" (örtülü rıza) demiyor.

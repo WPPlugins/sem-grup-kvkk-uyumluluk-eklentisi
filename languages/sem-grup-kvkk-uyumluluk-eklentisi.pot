@@ -1,0 +1,243 @@
+# Copyright (C) 2026 SEM GRUP - Şafak TOPALLAR
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: SEM GRUP KVKK Uyumluluk Eklentisi 1.0.7\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sem-grup-kvkk-uyumluluk-eklentisi\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-10T11:02:25+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: sem-grup-kvkk-uyumluluk-eklentisi\n"
+
+#. Plugin Name of the plugin
+#: kvkk-plugin.php
+msgid "SEM GRUP KVKK Uyumluluk Eklentisi"
+msgstr ""
+
+#. Description of the plugin
+#: kvkk-plugin.php
+msgid "Helps Turkish tourism sites publish KVKK (privacy) texts, cookie policy, cancellation terms, sustainability statement, and general sales terms via shortcodes, optional linked pages, a cookie notice bar, and a consent checkbox."
+msgstr ""
+
+#. Author of the plugin
+#: kvkk-plugin.php
+msgid "SEM GRUP - Şafak TOPALLAR"
+msgstr ""
+
+#. Author URI of the plugin
+#: kvkk-plugin.php
+msgid "https://www.semgrup.com"
+msgstr ""
+
+#: kvkk-plugin.php:49
+msgid "The free version was not run because KVKK Pro is active. You can deactivate the free version; your settings are kept."
+msgstr ""
+
+#: kvkk-plugin.php:132
+#: kvkk-plugin.php:133
+#: kvkk-plugin.php:619
+msgid "KVKK Ayarları"
+msgstr ""
+
+#: kvkk-plugin.php:148
+msgid "Genel Ayarlar"
+msgstr ""
+
+#: kvkk-plugin.php:155
+msgid "Aydınlatma Metni"
+msgstr ""
+
+#: kvkk-plugin.php:163
+msgid "Çerez Bandı Metni"
+msgstr ""
+
+#: kvkk-plugin.php:171
+msgid "Onay Kutusu Metni"
+msgstr ""
+
+#: kvkk-plugin.php:179
+msgid "Onay Kutusu Zorunlu mu?"
+msgstr ""
+
+#: kvkk-plugin.php:187
+msgid "Çerez Bandını Göster"
+msgstr ""
+
+#: kvkk-plugin.php:195
+msgid "Gizlilik Politikası Metni"
+msgstr ""
+
+#: kvkk-plugin.php:203
+msgid "İptal ve İade Koşulları Metni"
+msgstr ""
+
+#: kvkk-plugin.php:211
+msgid "Çerez Politikası Metni"
+msgstr ""
+
+#: kvkk-plugin.php:219
+msgid "Sürdürülebilirlik Metni (Turizm Bakanlığı)"
+msgstr ""
+
+#: kvkk-plugin.php:227
+msgid "Genel Satış ve Hizmet Sözleşmesi (Turizm Bakanlığı)"
+msgstr ""
+
+#: kvkk-plugin.php:236
+msgid "Buraya KVKK aydınlatma metninizi girin."
+msgstr ""
+
+#: kvkk-plugin.php:238
+msgid "Sitemizde zorunlu çerezleri ve onayınız hâlinde diğer çerezleri kullanıyoruz."
+msgstr ""
+
+#: kvkk-plugin.php:239
+msgid "Aydınlatma Metni'ni okudum."
+msgstr ""
+
+#: kvkk-plugin.php:242
+msgid "Buraya gizlilik politikanızı girin."
+msgstr ""
+
+#: kvkk-plugin.php:244
+msgid "Buraya iptal ve iade koşullarınızı girin."
+msgstr ""
+
+#: kvkk-plugin.php:246
+msgid "Buraya çerez politikanızı girin."
+msgstr ""
+
+#: kvkk-plugin.php:248
+msgid "Buraya Turizm Bakanlığı zorunlu sürdürülebilirlik metninizi girin."
+msgstr ""
+
+#: kvkk-plugin.php:250
+msgid "Buraya Genel Satış ve Hizmet Sözleşmesi metninizi girin."
+msgstr ""
+
+#: kvkk-plugin.php:401
+msgid "Bu metin, [kvkk_aydinlatma] kısa kodu kullanıldığında görüntülenir."
+msgstr ""
+
+#: kvkk-plugin.php:405
+msgid "Alternatif olarak bir sayfa seçin (Gutenberg/Klasik editör kullanmak için):"
+msgstr ""
+
+#: kvkk-plugin.php:412
+#: kvkk-plugin.php:491
+#: kvkk-plugin.php:518
+#: kvkk-plugin.php:545
+#: kvkk-plugin.php:572
+#: kvkk-plugin.php:599
+msgid "— Bu alandaki metni kullan —"
+msgstr ""
+
+#: kvkk-plugin.php:417
+#: kvkk-plugin.php:496
+#: kvkk-plugin.php:523
+#: kvkk-plugin.php:550
+#: kvkk-plugin.php:577
+#: kvkk-plugin.php:604
+msgid "Bir sayfa seçerseniz, kısa kod bu sayfanın içeriğini gösterir."
+msgstr ""
+
+#: kvkk-plugin.php:431
+msgid "Sayfanın altında gösterilecek çerez bilgilendirme metni."
+msgstr ""
+
+#: kvkk-plugin.php:444
+msgid "Formlarda kullanılacak KVKK onay kutusunun varsayılan metni."
+msgstr ""
+
+#: kvkk-plugin.php:446
+msgid "Bu kutu aydınlatmanın okunduğunu teyit eder. Pazarlama izni gibi gerçekten açık rıza gereken durumlar için ayrı bir kutu kullanın."
+msgstr ""
+
+#: kvkk-plugin.php:458
+msgid "İşaretlenmesi zorunlu olsun"
+msgstr ""
+
+#: kvkk-plugin.php:470
+msgid "Sitede çerez bilgilendirme bandını göster"
+msgstr ""
+
+#: kvkk-plugin.php:480
+msgid "Bu metin, [kvkk_gizlilik] kısa kodu kullanıldığında görüntülenir."
+msgstr ""
+
+#: kvkk-plugin.php:484
+#: kvkk-plugin.php:511
+#: kvkk-plugin.php:538
+#: kvkk-plugin.php:565
+#: kvkk-plugin.php:592
+msgid "Alternatif olarak bir sayfa seçin:"
+msgstr ""
+
+#: kvkk-plugin.php:507
+msgid "Bu metin, [kvkk_iptal] kısa kodu kullanıldığında görüntülenir."
+msgstr ""
+
+#: kvkk-plugin.php:534
+msgid "Bu metin, [kvkk_cerez_politikasi] kısa kodu kullanıldığında görüntülenir."
+msgstr ""
+
+#: kvkk-plugin.php:561
+msgid "Turizm Bakanlığı zorunlu sürdürülebilirlik metni. [kvkk_surdurulebilirlik] kısa kodu ile gösterilir."
+msgstr ""
+
+#: kvkk-plugin.php:588
+msgid "Turizm Bakanlığı zorunlu Genel Satış ve Hizmet Sözleşmesi. [kvkk_genel_sozlesme] kısa kodu ile gösterilir."
+msgstr ""
+
+#: kvkk-plugin.php:621
+msgid "Düzenlenen dil:"
+msgstr ""
+
+#: kvkk-plugin.php:627
+msgid "İçerikleri dil bazlı girebilirsiniz. Sitede ziyaretçinin diliyle eşleşen metin gösterilir."
+msgstr ""
+
+#: kvkk-plugin.php:637
+msgid "Kısa Kodlar"
+msgstr ""
+
+#: kvkk-plugin.php:639
+msgid "Aydınlatma metnini gösterir."
+msgstr ""
+
+#: kvkk-plugin.php:640
+msgid "Formlarda kullanılmak üzere KVKK onay kutusu gösterir."
+msgstr ""
+
+#: kvkk-plugin.php:641
+msgid "Gizlilik politikası metnini gösterir."
+msgstr ""
+
+#: kvkk-plugin.php:642
+msgid "İptal ve iade koşulları metnini gösterir."
+msgstr ""
+
+#: kvkk-plugin.php:643
+msgid "Çerez politikası metnini gösterir."
+msgstr ""
+
+#: kvkk-plugin.php:644
+msgid "Sürdürülebilirlik metnini gösterir (Turizm Bakanlığı)."
+msgstr ""
+
+#: kvkk-plugin.php:645
+msgid "Genel Satış ve Hizmet Sözleşmesi metnini gösterir (Turizm Bakanlığı)."
+msgstr ""
+
+#: kvkk-plugin.php:790
+msgid "Kabul Ediyorum"
+msgstr ""
+
+#: kvkk-plugin.php:802
+msgid "Pro Sürüm"
+msgstr ""
