@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SEM GRUP KVKK Uyumluluk Eklentisi 1.0.7\n"
+"Project-Id-Version: SEM GRUP KVKK Uyumluluk Eklentisi 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sem-grup-kvkk-uyumluluk-eklentisi\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T11:02:25+00:00\n"
+"POT-Creation-Date: 2026-12-19T08:42:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sem-grup-kvkk-uyumluluk-eklentisi\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Description of the plugin
 #: kvkk-plugin.php
-msgid "Helps Turkish tourism sites publish KVKK (privacy) texts, cookie policy, cancellation terms, sustainability statement, and general sales terms via shortcodes, optional linked pages, a cookie notice bar, and a consent checkbox."
+msgid "Free cookie-consent and KVKK toolkit: equal accept/reject, category-based consent, script and map/video blocking, Contact Form 7 consent, an encrypted consent log wired into WordPress's privacy tools, a KVKK data-request form with 30-day tracking, and KVKK texts via shortcodes."
 msgstr ""
 
 #. Author of the plugin
@@ -34,210 +34,1004 @@ msgstr ""
 msgid "https://www.semgrup.com"
 msgstr ""
 
-#: kvkk-plugin.php:49
-msgid "The free version was not run because KVKK Pro is active. You can deactivate the free version; your settings are kept."
+#: includes/class-kvkk-admin-menu.php:79
+#: includes/class-kvkk-admin-menu.php:97
+msgid "Ayarlar"
 msgstr ""
 
-#: kvkk-plugin.php:132
-#: kvkk-plugin.php:133
-#: kvkk-plugin.php:619
-msgid "KVKK Ayarları"
+#: includes/class-kvkk-admin-menu.php:85
+#: includes/class-kvkk-admin-menu.php:86
+#: includes/class-kvkk-admin-menu.php:123
+msgid "KVKK"
 msgstr ""
 
-#: kvkk-plugin.php:148
-msgid "Genel Ayarlar"
+#: includes/class-kvkk-admin-menu.php:98
+msgid "Rıza Kayıtları"
 msgstr ""
 
-#: kvkk-plugin.php:155
+#: includes/class-kvkk-admin-menu.php:99
+msgid "Veri Talepleri"
+msgstr ""
+
+#: includes/class-kvkk-admin-menu.php:100
+msgid "Çerez Taraması"
+msgstr ""
+
+#: includes/class-kvkk-admin-menu.php:124
+msgid "Sürüm geçmişine git"
+msgstr ""
+
+#: includes/class-kvkk-admin-menu.php:182
+msgid "Sürüm geçmişi"
+msgstr ""
+
+#: includes/class-kvkk-cf7.php:88
+#: kvkk-plugin.php:723
+msgid "Please confirm that you have read the Privacy Notice."
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:37
+#: includes/class-kvkk-data-requests-admin.php:25
+msgid "Yetkiniz yok."
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:51
+#: includes/class-kvkk-consent-admin.php:252
+#: includes/class-kvkk-data-requests-admin.php:94
+msgid "Kayıt bulunamadı."
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:54
+msgid "Anonim (kimlik bağlantısı kaldırılmış)"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:57
+#: includes/class-kvkk-consent-admin.php:259
+msgid "silinmiş kullanıcı"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:65
+#: includes/class-kvkk-consent-admin.php:78
+msgid "KVKK Rıza Kanıtı"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:79
+msgid "Yazdır / PDF olarak kaydet"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:81
+msgid "Kayıt No"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:82
+#: includes/class-kvkk-consent-admin.php:242
+#: includes/class-kvkk-privacy.php:66
+msgid "Tarih (UTC)"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:83
+#: includes/class-kvkk-consent-admin.php:243
+msgid "Kullanıcı"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:84
+#: includes/class-kvkk-consent-admin.php:244
+#: includes/class-kvkk-privacy.php:70
+msgid "Bağlam"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:85
+#: includes/class-kvkk-privacy.php:74
+msgid "Rıza Verilen Metin Sürümü"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:86
+#: includes/class-kvkk-privacy.php:78
+msgid "Kayıt İçeriği"
+msgstr ""
+
+#. translators: %s: site URL
+#: includes/class-kvkk-consent-admin.php:92
+#, php-format
+msgid "Bu belge %s tarafından, şifrelenmiş rıza günlüğünden otomatik oluşturulmuştur."
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:137
+msgid "Tümünü kabul etti"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:138
+msgid "Tümünü reddetti"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:139
+msgid "Kısmi (özel seçim)"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:140
+msgid "Diğer"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:144
+msgid "Son 30 Gün — Çerez Bandı Özeti"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:146
+msgid "Bu dönemde çerez bandı üzerinden verilmiş bir rıza kaydı yok."
+msgstr ""
+
+#. translators: %d: total count
+#: includes/class-kvkk-consent-admin.php:152
+#, php-format
+msgid "Toplam %d karar."
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:214
+msgid "Bu liste sadece görüntülenir; kayıtlar eklenip hiçbir zaman değiştirilmez ya da silinmez. Bir kişinin talebiyle kimlik bağlantısı kaldırılan kayıtlar \"Anonim\" olarak görünür."
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:223
+msgid "E-posta veya kullanıcı adı ile ara"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:225
+msgid "Ara"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:228
+msgid "Filtreyi temizle"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:235
+msgid "Bu e-posta veya kullanıcı adıyla eşleşen bir kullanıcı bulunamadı."
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:245
+msgid "Metin Sürümü"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:246
+msgid "İçerik"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:256
+msgid "Anonim"
+msgstr ""
+
+#: includes/class-kvkk-consent-admin.php:273
+msgid "Yazdır"
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:19
+msgid "Zorunlu"
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:20
+msgid "Analitik"
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:21
+msgid "Pazarlama"
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:22
+msgid "Harita ve harici içerik"
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:23
+msgid "Belirsiz — elle kontrol edin"
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:35
+msgid "Tarama tamamlandı."
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:43
+msgid "Bu araç, sitenizin anasayfasını ve birkaç sayfasını ziyaret ederek kullanılan çerezleri ve bilinen üçüncü taraf servisleri (Google Analytics, Meta Pixel vb.) tespit etmeye çalışır. Sonuçlar en iyi çaba (best-effort) niteliğindedir — özellikle \"Belirsiz\" olarak işaretlenenleri ve JavaScript ile sonradan eklenen entegrasyonları elle gözden geçirip çerez politikanıza yansıtın."
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:49
+msgid "Şimdi Tara"
+msgstr ""
+
+#. translators: %s: relative time, e.g. "2 hours ago"
+#: includes/class-kvkk-cookie-scanner-admin.php:55
+#, php-format
+msgid "Son tarama: %s önce (ayrıca her gece otomatik çalışır)"
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:67
+msgid "Ad"
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:68
+#: includes/class-kvkk-data-requests-admin.php:85
+msgid "Tür"
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:69
+msgid "Önerilen Kategori"
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:70
+msgid "Süre"
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:71
+msgid "Son Görülme"
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:76
+msgid "Henüz tarama yapılmadı ya da hiçbir çerez/servis tespit edilmedi. \"Şimdi Tara\" ile deneyin."
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:81
+msgid "Çerez"
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:81
+msgid "Servis (JS ile yüklenir)"
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner-admin.php:84
+msgid "önce"
+msgstr ""
+
+#: includes/class-kvkk-cookie-scanner.php:73
+#: includes/class-kvkk-cookie-scanner.php:88
+msgid "Session"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/class-kvkk-cookie-scanner.php:78
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-kvkk-cookie-scanner.php:80
+msgid "A few hours"
+msgstr ""
+
+#: includes/class-kvkk-data-requests-admin.php:62
+msgid "KVKK Kurulu tebliği gereği, geçerli bir başvuruya en geç 30 gün içinde yanıt verilmelidir. \"Son Tarih\" sütunu bunu takip eder."
+msgstr ""
+
+#: includes/class-kvkk-data-requests-admin.php:67
+msgid "Güncellendi."
+msgstr ""
+
+#: includes/class-kvkk-data-requests-admin.php:71
+msgid "Tümü"
+msgstr ""
+
+#: includes/class-kvkk-data-requests-admin.php:84
+msgid "Başvuru Tarihi"
+msgstr ""
+
+#: includes/class-kvkk-data-requests-admin.php:86
+msgid "Ad / E-posta"
+msgstr ""
+
+#: includes/class-kvkk-data-requests-admin.php:87
+msgid "Açıklama"
+msgstr ""
+
+#: includes/class-kvkk-data-requests-admin.php:88
+msgid "Son Tarih"
+msgstr ""
+
+#: includes/class-kvkk-data-requests-admin.php:89
+msgid "Durum / Not"
+msgstr ""
+
+#: includes/class-kvkk-data-requests-admin.php:115
+msgid "Süresi geçti"
+msgstr ""
+
+#: includes/class-kvkk-data-requests-admin.php:128
+msgid "Yönetici notu (görünür değil, sadece dahili)"
+msgstr ""
+
+#: includes/class-kvkk-data-requests-admin.php:129
+msgid "Kaydet"
+msgstr ""
+
+#: includes/class-kvkk-data-requests.php:68
+#: kvkk-plugin.php:710
+msgid "Access — I want to know what personal data you hold about me"
+msgstr ""
+
+#: includes/class-kvkk-data-requests.php:69
+#: kvkk-plugin.php:711
+msgid "Correction — my data is inaccurate or incomplete"
+msgstr ""
+
+#: includes/class-kvkk-data-requests.php:70
+#: kvkk-plugin.php:712
+msgid "Erasure — I want my personal data deleted"
+msgstr ""
+
+#: includes/class-kvkk-data-requests.php:71
+#: kvkk-plugin.php:713
+msgid "Objection — I object to a specific processing activity"
+msgstr ""
+
+#: includes/class-kvkk-data-requests.php:72
+#: kvkk-plugin.php:714
+msgid "Other"
+msgstr ""
+
+#: includes/class-kvkk-data-requests.php:78
+msgid "Pending"
+msgstr ""
+
+#: includes/class-kvkk-data-requests.php:79
+msgid "In progress"
+msgstr ""
+
+#: includes/class-kvkk-data-requests.php:80
+msgid "Completed"
+msgstr ""
+
+#: includes/class-kvkk-data-requests.php:81
+msgid "Rejected"
+msgstr ""
+
+#: includes/class-kvkk-embed-blocker.php:65
+#: kvkk-plugin.php:702
+msgid "Maps & external content"
+msgstr ""
+
+#: includes/class-kvkk-embed-blocker.php:66
+#: kvkk-plugin.php:703
+msgid "Embedded content from other sites, such as Google Maps or videos. These providers may set their own cookies."
+msgstr ""
+
+#: includes/class-kvkk-privacy.php:32
+#: includes/class-kvkk-privacy.php:40
+#: includes/class-kvkk-privacy.php:62
+msgid "KVKK Rıza Kayıtları"
+msgstr ""
+
+#: includes/class-kvkk-privacy.php:75
+msgid "(belirtilmemiş)"
+msgstr ""
+
+#: includes/class-kvkk-privacy.php:79
+msgid "(çözülemedi)"
+msgstr ""
+
+#. translators: %d: kimliği kaldırılan rıza kaydı sayısı.
+#: includes/class-kvkk-privacy.php:115
+#, php-format
+msgid "%d rıza kaydının kişi bağlantısı kaldırıldı. Kayıtların kendisi, hangi tarihte hangi metne rıza verildiğinin kanıtı olarak (kimliksiz biçimde) tutulmaya devam eder."
+msgstr ""
+
+#: includes/class-semgrup-kvkk-pro-gecis.php:210
+msgid "KVKK Pro'dan geçiş tamamlandı: ayarlarınız, rıza kayıtlarınız ve veri talepleriniz korundu. Bütün özellikler artık ücretsiz ve sol menüdeki \"KVKK\" altında."
+msgstr ""
+
+#: includes/class-semgrup-kvkk-pro-gecis.php:212
+msgid "Eski KVKK Pro eklentisini Eklentiler ekranından silebilirsiniz; verileriniz silinmez."
+msgstr ""
+
+#: includes/class-semgrup-kvkk-pro-gecis.php:215
+msgid "SEM GRUP KVKK Uyumluluk Eklentisi 2.0.0: ayarlar artık sol menüdeki \"KVKK\" altında. Çerez kategorileri, rıza kaydı ve veri talebi formu eklendi; mevcut metinleriniz korundu."
+msgstr ""
+
+#: includes/class-semgrup-kvkk-pro-gecis.php:222
+msgid "KVKK ayarlarına git"
+msgstr ""
+
+#: kvkk-plugin.php:79
+#: kvkk-plugin.php:696
+msgid "Necessary"
+msgstr ""
+
+#: kvkk-plugin.php:80
+#: kvkk-plugin.php:697
+msgid "Required for the site to work properly. Cannot be switched off."
+msgstr ""
+
+#: kvkk-plugin.php:84
+#: kvkk-plugin.php:698
+msgid "Analytics"
+msgstr ""
+
+#: kvkk-plugin.php:85
+#: kvkk-plugin.php:699
+msgid "Helps us understand how visitors use the site, so we can improve it."
+msgstr ""
+
+#: kvkk-plugin.php:89
+#: kvkk-plugin.php:700
+msgid "Marketing"
+msgstr ""
+
+#: kvkk-plugin.php:90
+#: kvkk-plugin.php:701
+msgid "Used to show ads and content that are more relevant to you."
+msgstr ""
+
+#: kvkk-plugin.php:198
+msgid "Aydınlatma ve Yurt Dışı Aktarım"
+msgstr ""
+
+#: kvkk-plugin.php:199
+msgid "Çerez Bandı"
+msgstr ""
+
+#: kvkk-plugin.php:200
+msgid "Formlar"
+msgstr ""
+
+#: kvkk-plugin.php:201
+msgid "Entegrasyonlar ve Saklama"
+msgstr ""
+
+#: kvkk-plugin.php:202
+msgid "Diğer Yasal Metinler"
+msgstr ""
+
+#: kvkk-plugin.php:209
 msgid "Aydınlatma Metni"
 msgstr ""
 
-#: kvkk-plugin.php:163
+#: kvkk-plugin.php:217
 msgid "Çerez Bandı Metni"
 msgstr ""
 
-#: kvkk-plugin.php:171
+#: kvkk-plugin.php:225
 msgid "Onay Kutusu Metni"
 msgstr ""
 
-#: kvkk-plugin.php:179
+#: kvkk-plugin.php:233
+msgid "Aydınlatma / Rıza Metni Sürümü"
+msgstr ""
+
+#: kvkk-plugin.php:241
 msgid "Onay Kutusu Zorunlu mu?"
 msgstr ""
 
-#: kvkk-plugin.php:187
+#: kvkk-plugin.php:249
 msgid "Çerez Bandını Göster"
 msgstr ""
 
-#: kvkk-plugin.php:195
+#: kvkk-plugin.php:257
 msgid "Gizlilik Politikası Metni"
 msgstr ""
 
-#: kvkk-plugin.php:203
+#: kvkk-plugin.php:265
 msgid "İptal ve İade Koşulları Metni"
 msgstr ""
 
-#: kvkk-plugin.php:211
+#: kvkk-plugin.php:273
 msgid "Çerez Politikası Metni"
 msgstr ""
 
-#: kvkk-plugin.php:219
+#: kvkk-plugin.php:281
 msgid "Sürdürülebilirlik Metni (Turizm Bakanlığı)"
 msgstr ""
 
-#: kvkk-plugin.php:227
+#: kvkk-plugin.php:289
 msgid "Genel Satış ve Hizmet Sözleşmesi (Turizm Bakanlığı)"
 msgstr ""
 
-#: kvkk-plugin.php:236
-msgid "Buraya KVKK aydınlatma metninizi girin."
+#: kvkk-plugin.php:297
+msgid "Yurt Dışına Veri Aktarımı Bildirimi"
 msgstr ""
 
-#: kvkk-plugin.php:238
-msgid "Sitemizde zorunlu çerezleri ve onayınız hâlinde diğer çerezleri kullanıyoruz."
+#: kvkk-plugin.php:316
+msgid "Eklenti Kaldırılınca Rıza Kayıtları"
 msgstr ""
 
-#: kvkk-plugin.php:239
-msgid "Aydınlatma Metni'ni okudum."
+#: kvkk-plugin.php:333
+msgid "Google Analytics (GA4) Ölçüm Kimliği"
 msgstr ""
 
-#: kvkk-plugin.php:242
-msgid "Buraya gizlilik politikanızı girin."
+#: kvkk-plugin.php:361
+msgid "Renkler"
 msgstr ""
 
-#: kvkk-plugin.php:244
-msgid "Buraya iptal ve iade koşullarınızı girin."
+#: kvkk-plugin.php:369
+msgid "Harita ve Harici İçerik"
 msgstr ""
 
-#: kvkk-plugin.php:246
-msgid "Buraya çerez politikanızı girin."
+#: kvkk-plugin.php:386
+msgid "Rıza Kayıtlarını Saklama Süresi"
 msgstr ""
 
-#: kvkk-plugin.php:248
-msgid "Buraya Turizm Bakanlığı zorunlu sürdürülebilirlik metninizi girin."
+#: kvkk-plugin.php:394
+msgid "Çerez Bandı ve Yer Tutucu Metinleri"
 msgstr ""
 
-#: kvkk-plugin.php:250
-msgid "Buraya Genel Satış ve Hizmet Sözleşmesi metninizi girin."
+#: kvkk-plugin.php:396
+msgid "Ziyaretçinin gördüğü düğme ve kategori metinleri. Üstteki \"Düzenlenen dil\" seçimine göre her dil için ayrı kaydedilir; boş bırakılan alan o dilin varsayılan metnine döner."
 msgstr ""
 
-#: kvkk-plugin.php:401
-msgid "Bu metin, [kvkk_aydinlatma] kısa kodu kullanıldığında görüntülenir."
-msgstr ""
-
-#: kvkk-plugin.php:405
-msgid "Alternatif olarak bir sayfa seçin (Gutenberg/Klasik editör kullanmak için):"
-msgstr ""
-
-#: kvkk-plugin.php:412
-#: kvkk-plugin.php:491
-#: kvkk-plugin.php:518
-#: kvkk-plugin.php:545
-#: kvkk-plugin.php:572
-#: kvkk-plugin.php:599
-msgid "— Bu alandaki metni kullan —"
+#: kvkk-plugin.php:416
+msgid "Düğme: Tercihleri yönet"
 msgstr ""
 
 #: kvkk-plugin.php:417
-#: kvkk-plugin.php:496
-#: kvkk-plugin.php:523
-#: kvkk-plugin.php:550
-#: kvkk-plugin.php:577
-#: kvkk-plugin.php:604
-msgid "Bir sayfa seçerseniz, kısa kod bu sayfanın içeriğini gösterir."
+msgid "Düğme: Reddet"
+msgstr ""
+
+#: kvkk-plugin.php:418
+msgid "Düğme: Kabul et"
+msgstr ""
+
+#: kvkk-plugin.php:419
+msgid "Düğme: Tercihleri kaydet"
+msgstr ""
+
+#: kvkk-plugin.php:420
+msgid "Düğme: Çerez ayarları (köşedeki)"
+msgstr ""
+
+#: kvkk-plugin.php:421
+msgid "Kategori: Zorunlu — ad"
+msgstr ""
+
+#: kvkk-plugin.php:422
+msgid "Kategori: Zorunlu — açıklama"
+msgstr ""
+
+#: kvkk-plugin.php:423
+msgid "Kategori: Analiz — ad"
+msgstr ""
+
+#: kvkk-plugin.php:424
+msgid "Kategori: Analiz — açıklama"
+msgstr ""
+
+#: kvkk-plugin.php:425
+msgid "Kategori: Pazarlama — ad"
+msgstr ""
+
+#: kvkk-plugin.php:426
+msgid "Kategori: Pazarlama — açıklama"
+msgstr ""
+
+#: kvkk-plugin.php:427
+msgid "Kategori: Harita ve harici içerik — ad"
+msgstr ""
+
+#: kvkk-plugin.php:428
+msgid "Kategori: Harita ve harici içerik — açıklama"
+msgstr ""
+
+#: kvkk-plugin.php:429
+msgid "Harita/video yer tutucu metni"
+msgstr ""
+
+#: kvkk-plugin.php:430
+msgid "Harita/video yer tutucu düğmesi"
 msgstr ""
 
 #: kvkk-plugin.php:431
-msgid "Sayfanın altında gösterilecek çerez bilgilendirme metni."
+msgid "Başvuru formu: Ad soyad etiketi"
+msgstr ""
+
+#: kvkk-plugin.php:432
+msgid "Başvuru formu: E-posta etiketi"
+msgstr ""
+
+#: kvkk-plugin.php:433
+msgid "Başvuru formu: Başvuru türü etiketi"
+msgstr ""
+
+#: kvkk-plugin.php:434
+msgid "Başvuru türü: Bilgi talebi"
+msgstr ""
+
+#: kvkk-plugin.php:435
+msgid "Başvuru türü: Düzeltme"
+msgstr ""
+
+#: kvkk-plugin.php:436
+msgid "Başvuru türü: Silme"
+msgstr ""
+
+#: kvkk-plugin.php:437
+msgid "Başvuru türü: İtiraz"
+msgstr ""
+
+#: kvkk-plugin.php:438
+msgid "Başvuru türü: Diğer"
+msgstr ""
+
+#: kvkk-plugin.php:439
+msgid "Başvuru formu: Kimlik doğrulama etiketi"
+msgstr ""
+
+#: kvkk-plugin.php:440
+msgid "Başvuru formu: Kimlik doğrulama açıklaması"
+msgstr ""
+
+#: kvkk-plugin.php:441
+msgid "Başvuru formu: Ayrıntılar etiketi"
+msgstr ""
+
+#: kvkk-plugin.php:442
+msgid "Başvuru formu: Gönder düğmesi"
+msgstr ""
+
+#: kvkk-plugin.php:443
+msgid "Başvuru formu: Başarı mesajı"
 msgstr ""
 
 #: kvkk-plugin.php:444
-msgid "Formlarda kullanılacak KVKK onay kutusunun varsayılan metni."
+msgid "Başvuru formu: Eksik alan uyarısı"
+msgstr ""
+
+#: kvkk-plugin.php:445
+msgid "Başvuru formu: Genel hata mesajı"
 msgstr ""
 
 #: kvkk-plugin.php:446
-msgid "Bu kutu aydınlatmanın okunduğunu teyit eder. Pazarlama izni gibi gerçekten açık rıza gereken durumlar için ayrı bir kutu kullanın."
+msgid "Başvuru formu: Bağlantı hatası mesajı"
 msgstr ""
 
-#: kvkk-plugin.php:458
-msgid "İşaretlenmesi zorunlu olsun"
+#: kvkk-plugin.php:447
+msgid "Contact Form 7: KVKK kutusu işaretlenmedi uyarısı"
 msgstr ""
 
-#: kvkk-plugin.php:470
-msgid "Sitede çerez bilgilendirme bandını göster"
+#. translators: the literal "%s" placeholder the admin types into the notice; it is not replaced here.
+#: kvkk-plugin.php:465
+#, php-format
+msgid "%s yerine sağlayıcının adı (Google Maps, YouTube, Vimeo) gelir."
 msgstr ""
 
-#: kvkk-plugin.php:480
-msgid "Bu metin, [kvkk_gizlilik] kısa kodu kullanıldığında görüntülenir."
+#: kvkk-plugin.php:475
+msgid "ay"
 msgstr ""
 
-#: kvkk-plugin.php:484
+#: kvkk-plugin.php:477
+msgid "Bu sürenin dolmasından sonra rıza kayıtları kalıcı olarak silinir (her gece otomatik çalışır). 0 = süresiz sakla — KVKK'nın \"işleme amacıyla sınırlı, gerektiği kadar saklama\" ilkesi nedeniyle önerilmez. Varsayılan: 24 ay."
+msgstr ""
+
+#: kvkk-plugin.php:487
+msgid "İsteğe bağlı. Girilirse Google Analytics otomatik eklenir; \"Analiz\" çerez kategorisine bağlıdır, yani yalnızca ziyaretçi onay verdikten sonra çalışır."
+msgstr ""
+
+#: kvkk-plugin.php:499
+msgid "Düğme rengi"
+msgstr ""
+
+#: kvkk-plugin.php:502
+msgid "\"Kabul et\", \"Reddet\", \"Tercihleri kaydet\" ve harita/video yer tutucusundaki \"İçeriği göster\" düğmelerinin zemini ve kenarı. Üzerine gelince otomatik biraz koyulaşır."
+msgstr ""
+
+#: kvkk-plugin.php:505
+msgid "Bant zemini"
+msgstr ""
+
+#: kvkk-plugin.php:508
+msgid "Çerez bandının arka planı ve sayfanın köşesindeki \"Çerez ayarları\" düğmesinin zemini."
+msgstr ""
+
 #: kvkk-plugin.php:511
-#: kvkk-plugin.php:538
-#: kvkk-plugin.php:565
-#: kvkk-plugin.php:592
-msgid "Alternatif olarak bir sayfa seçin:"
+msgid "Bant yazısı"
 msgstr ""
 
-#: kvkk-plugin.php:507
-msgid "Bu metin, [kvkk_iptal] kısa kodu kullanıldığında görüntülenir."
+#: kvkk-plugin.php:514
+msgid "Bant metni, \"Tercihleri yönet\" düğmesinin yazısı ve çerçevesi, köşedeki \"Çerez ayarları\" düğmesinin yazısı."
 msgstr ""
 
-#: kvkk-plugin.php:534
-msgid "Bu metin, [kvkk_cerez_politikasi] kısa kodu kullanıldığında görüntülenir."
+#: kvkk-plugin.php:523
+msgid "Canlı önizleme"
 msgstr ""
 
-#: kvkk-plugin.php:561
-msgid "Turizm Bakanlığı zorunlu sürdürülebilirlik metni. [kvkk_surdurulebilirlik] kısa kodu ile gösterilir."
+#: kvkk-plugin.php:553
+msgid "Düğme yazısı"
 msgstr ""
 
-#: kvkk-plugin.php:588
-msgid "Turizm Bakanlığı zorunlu Genel Satış ve Hizmet Sözleşmesi. [kvkk_genel_sozlesme] kısa kodu ile gösterilir."
+#: kvkk-plugin.php:554
+msgid "otomatik: beyaz"
 msgstr ""
 
-#: kvkk-plugin.php:621
-msgid "Düzenlenen dil:"
+#: kvkk-plugin.php:554
+msgid "otomatik: siyah"
 msgstr ""
 
-#: kvkk-plugin.php:627
-msgid "İçerikleri dil bazlı girebilirsiniz. Sitede ziyaretçinin diliyle eşleşen metin gösterilir."
+#: kvkk-plugin.php:555
+msgid "Ayarlanmaz: okunurluk için düğme rengine göre siyah ya da beyaz seçilir. Kabul ve Reddet her zaman aynı renktedir (KVK Kurulu Çerez Rehberi: iki seçenek eşit belirginlikte olmalı). Alanı boş bırakmak eklentinin varsayılan rengini kullanır."
 msgstr ""
 
-#: kvkk-plugin.php:637
-msgid "Kısa Kodlar"
+#: kvkk-plugin.php:619
+msgid "Google Haritalar gömmelerini ziyaretçi onay verene kadar yükleme"
+msgstr ""
+
+#: kvkk-plugin.php:625
+msgid "YouTube ve Vimeo videolarını da onaya bağla"
+msgstr ""
+
+#: kvkk-plugin.php:628
+msgid "Açıkken çerez tercihlerine \"Harita ve harici içerik\" kategorisi eklenir. Gömülü içeriğin yerinde bir uyarı ve \"İçeriği göster\" düğmesi görünür; ziyaretçi bu kategoriye onay verince içerik sayfa yenilenmeden yüklenir. Bu sağlayıcılar kendi çerezlerini bıraktığı için önerilen ayar: açık."
 msgstr ""
 
 #: kvkk-plugin.php:639
-msgid "Aydınlatma metnini gösterir."
-msgstr ""
-
-#: kvkk-plugin.php:640
-msgid "Formlarda kullanılmak üzere KVKK onay kutusu gösterir."
-msgstr ""
-
-#: kvkk-plugin.php:641
-msgid "Gizlilik politikası metnini gösterir."
+msgid "Eklenti Eklentiler ekranından tamamen kaldırıldığında rıza günlüğü tablosu da silinsin."
 msgstr ""
 
 #: kvkk-plugin.php:642
+msgid "Varsayılan: kapalı. Rıza kayıtları KVKK kapsamında ispat yükümlülüğü taşıdığından, eklenti kaldırılsa bile saklanmaya devam eder; bu kutuyu işaretlerseniz kaldırma sırasında geri dönülemez şekilde silinir."
+msgstr ""
+
+#: kvkk-plugin.php:655
+msgid "Enter your privacy/KVKK notice text here."
+msgstr ""
+
+#: kvkk-plugin.php:657
+#: kvkk-plugin.php:831
+msgid "We use strictly necessary cookies and, with your consent, analytics and marketing cookies. You can change your choice at any time via \"Cookie settings\"."
+msgstr ""
+
+#: kvkk-plugin.php:658
+#: kvkk-plugin.php:837
+msgid "I have read the Privacy Notice."
+msgstr ""
+
+#: kvkk-plugin.php:662
+msgid "Enter your privacy policy text here."
+msgstr ""
+
+#: kvkk-plugin.php:664
+msgid "Enter your cancellation and refund terms here."
+msgstr ""
+
+#: kvkk-plugin.php:666
+msgid "Enter your cookie policy text here."
+msgstr ""
+
+#: kvkk-plugin.php:668
+msgid "Enter your required sustainability statement text here."
+msgstr ""
+
+#: kvkk-plugin.php:670
+msgid "Enter your General Sales and Service Agreement text here."
+msgstr ""
+
+#: kvkk-plugin.php:672
+msgid "We use third-party services (such as Google Analytics) that may process your data on servers located outside your country. Describe here which services you use, which countries the data goes to, and the legal safeguard relied on for that transfer."
+msgstr ""
+
+#: kvkk-plugin.php:691
+msgid "Manage preferences"
+msgstr ""
+
+#: kvkk-plugin.php:692
+msgid "Reject"
+msgstr ""
+
+#: kvkk-plugin.php:693
+msgid "Accept"
+msgstr ""
+
+#: kvkk-plugin.php:694
+msgid "Save preferences"
+msgstr ""
+
+#: kvkk-plugin.php:695
+msgid "Cookie settings"
+msgstr ""
+
+#. translators: %s: provider name, e.g. Google Maps
+#: kvkk-plugin.php:705
+#, php-format
+msgid "This content is provided by %s. Loading it may let the provider set cookies."
+msgstr ""
+
+#: kvkk-plugin.php:706
+msgid "Show content"
+msgstr ""
+
+#: kvkk-plugin.php:707
+msgid "Full name"
+msgstr ""
+
+#: kvkk-plugin.php:708
+msgid "Email address"
+msgstr ""
+
+#: kvkk-plugin.php:709
+msgid "Request type"
+msgstr ""
+
+#: kvkk-plugin.php:715
+msgid "Identity verification (e.g. your account username, order number, or ID number)"
+msgstr ""
+
+#: kvkk-plugin.php:716
+msgid "Helps us confirm the request is really from you before we act on it."
+msgstr ""
+
+#: kvkk-plugin.php:717
+msgid "Details of your request"
+msgstr ""
+
+#: kvkk-plugin.php:718
+msgid "Submit request"
+msgstr ""
+
+#: kvkk-plugin.php:719
+msgid "Thank you, your request has been received. We will respond within 30 days."
+msgstr ""
+
+#: kvkk-plugin.php:720
+msgid "Please fill in your name, a valid email, and the details of your request."
+msgstr ""
+
+#: kvkk-plugin.php:721
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: kvkk-plugin.php:722
+msgid "Connection error. Please try again."
+msgstr ""
+
+#: kvkk-plugin.php:968
+msgid "Bu metin, [kvkk_aydinlatma] kısa kodu kullanıldığında görüntülenir."
+msgstr ""
+
+#: kvkk-plugin.php:972
+msgid "Alternatif olarak bir sayfa seçin (Gutenberg/Klasik editör kullanmak için):"
+msgstr ""
+
+#: kvkk-plugin.php:979
+#: kvkk-plugin.php:1072
+#: kvkk-plugin.php:1099
+#: kvkk-plugin.php:1126
+#: kvkk-plugin.php:1153
+#: kvkk-plugin.php:1180
+#: kvkk-plugin.php:1207
+msgid "— Bu alandaki metni kullan —"
+msgstr ""
+
+#: kvkk-plugin.php:984
+#: kvkk-plugin.php:1077
+#: kvkk-plugin.php:1104
+#: kvkk-plugin.php:1131
+#: kvkk-plugin.php:1158
+#: kvkk-plugin.php:1185
+#: kvkk-plugin.php:1212
+msgid "Bir sayfa seçerseniz, kısa kod bu sayfanın içeriğini gösterir."
+msgstr ""
+
+#: kvkk-plugin.php:998
+msgid "Sayfanın altında gösterilecek çerez bilgilendirme metni."
+msgstr ""
+
+#: kvkk-plugin.php:1011
+msgid "Formlarda kullanılacak KVKK onay kutusunun varsayılan metni."
+msgstr ""
+
+#: kvkk-plugin.php:1013
+msgid "Bu kutu aydınlatmanın okunduğunu teyit eder. Pazarlama izni gibi gerçekten açık rıza gereken durumlar için ayrı bir kutu kullanın."
+msgstr ""
+
+#: kvkk-plugin.php:1027
+msgid "Aydınlatma/rıza metnini esaslı değiştirdiğinizde bu değeri güncelleyin (ör. tarih). Üye rıza kayıtları bu sürümle damgalanır; böylece hangi metne rıza verildiği ispatlanabilir."
+msgstr ""
+
+#: kvkk-plugin.php:1039
+msgid "İşaretlenmesi zorunlu olsun"
+msgstr ""
+
+#: kvkk-plugin.php:1051
+msgid "Sitede çerez bilgilendirme bandını göster"
+msgstr ""
+
+#: kvkk-plugin.php:1061
+msgid "Bu metin, [kvkk_gizlilik] kısa kodu kullanıldığında görüntülenir."
+msgstr ""
+
+#: kvkk-plugin.php:1065
+#: kvkk-plugin.php:1092
+#: kvkk-plugin.php:1119
+#: kvkk-plugin.php:1146
+#: kvkk-plugin.php:1173
+#: kvkk-plugin.php:1200
+msgid "Alternatif olarak bir sayfa seçin:"
+msgstr ""
+
+#: kvkk-plugin.php:1088
+msgid "Bu metin, [kvkk_iptal] kısa kodu kullanıldığında görüntülenir."
+msgstr ""
+
+#: kvkk-plugin.php:1115
+msgid "Bu metin, [kvkk_cerez_politikasi] kısa kodu kullanıldığında görüntülenir."
+msgstr ""
+
+#: kvkk-plugin.php:1142
+msgid "Turizm Bakanlığı zorunlu sürdürülebilirlik metni. [kvkk_surdurulebilirlik] kısa kodu ile gösterilir."
+msgstr ""
+
+#: kvkk-plugin.php:1169
+msgid "Turizm Bakanlığı zorunlu Genel Satış ve Hizmet Sözleşmesi. [kvkk_genel_sozlesme] kısa kodu ile gösterilir."
+msgstr ""
+
+#: kvkk-plugin.php:1196
+msgid "KVKK Md. 9: yurt dışındaki bir hizmete (ör. Google Analytics) veri gönderiliyorsa bunun ayrıca bildirilmesi gerekir. [kvkk_yurtdisi_aktarim] kısa kodu ile gösterilir."
+msgstr ""
+
+#: kvkk-plugin.php:1227
+msgid "Düzenlenen dil:"
+msgstr ""
+
+#: kvkk-plugin.php:1233
+msgid "İçerikleri dil bazlı girebilirsiniz. Sitede ziyaretçinin diliyle eşleşen metin gösterilir."
+msgstr ""
+
+#: kvkk-plugin.php:1252
+msgid "Ziyaretçi Metinleri (bant düğmeleri, kategoriler, yer tutucu, başvuru formu)"
+msgstr ""
+
+#: kvkk-plugin.php:1257
+msgid "Kısa Kodlar"
+msgstr ""
+
+#: kvkk-plugin.php:1259
+msgid "Aydınlatma metnini gösterir."
+msgstr ""
+
+#: kvkk-plugin.php:1260
+msgid "Formlarda kullanılmak üzere KVKK onay kutusu gösterir. Contact Form 7 formlarının içine de aynen yazılabilir: orada sunucu tarafında zorunluluk denetlenir ve rıza, formdaki e-posta adresiyle ilişkilendirilerek kaydedilir. CF7'de isteğe bağlı yapmak için: [kvkk_checkbox optional]"
+msgstr ""
+
+#: kvkk-plugin.php:1261
+msgid "Gizlilik politikası metnini gösterir."
+msgstr ""
+
+#: kvkk-plugin.php:1262
 msgid "İptal ve iade koşulları metnini gösterir."
 msgstr ""
 
-#: kvkk-plugin.php:643
+#: kvkk-plugin.php:1263
 msgid "Çerez politikası metnini gösterir."
 msgstr ""
 
-#: kvkk-plugin.php:644
+#: kvkk-plugin.php:1264
 msgid "Sürdürülebilirlik metnini gösterir (Turizm Bakanlığı)."
 msgstr ""
 
-#: kvkk-plugin.php:645
+#: kvkk-plugin.php:1265
 msgid "Genel Satış ve Hizmet Sözleşmesi metnini gösterir (Turizm Bakanlığı)."
 msgstr ""
 
-#: kvkk-plugin.php:790
-msgid "Kabul Ediyorum"
+#: kvkk-plugin.php:1266
+msgid "Yurt dışına veri aktarımı bildirimini gösterir."
 msgstr ""
 
-#: kvkk-plugin.php:802
-msgid "Pro Sürüm"
+#: kvkk-plugin.php:1267
+msgid "KVKK veri sahibi başvuru formunu gösterir."
+msgstr ""
+
+#. translators: %s: site name
+#: kvkk-plugin.php:1580
+#, php-format
+msgid "[%s] Yeni KVKK veri sahibi başvurusu"
+msgstr ""
+
+#. translators: 1: request type, 2: name, 3: email, 4: admin URL
+#: kvkk-plugin.php:1585
+#, php-format
+msgid ""
+"Yeni bir KVKK veri sahibi başvurusu alındı. Yasal yanıt süresi 30 gündür.\n"
+"\n"
+"Tür: %1$s\n"
+"Başvuran: %2$s <%3$s>\n"
+"\n"
+"İncelemek için: %4$s"
+msgstr ""
+
+#: kvkk-plugin.php:1630
+msgid "Google Analytics açık — bu, verilerin yurt dışındaki sunuculara aktarılması demektir. Aşağıdaki \"Yurt Dışına Veri Aktarımı Bildirimi\" alanını kendi metninizle güncellemeyi unutmayın."
+msgstr ""
+
+#: kvkk-plugin.php:1898
+msgid "Eski \"KVKK Pro\" eklentisi hâlâ etkin olduğu için SEM GRUP KVKK Uyumluluk Eklentisi yüklenmedi. Önce KVKK Pro'yu devre dışı bırakın; ayarlarınız, rıza kayıtlarınız ve veri talepleriniz korunur."
 msgstr ""

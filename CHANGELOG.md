@@ -1,5 +1,14 @@
 ## Değişiklik Günlüğü
 
+### 2.0.0
+- **Bütün özellikler ücretsiz:** eski ücretli "KVKK Pro"nun her özelliği artık bu eklentide: eşit Kabul / Reddet / Yönet düğmeleri, çerez kategorileri, betik engelleme, harita ve video engelleme, Google Consent Mode v2 ve isteğe bağlı GA4, şifreli rıza kaydı (kanıt ekranı ve saklama süresiyle), WordPress gizlilik araçları bağlantısı, 30 gün takipli `[kvkk_veri_talep_formu]`, Contact Form 7 onayı, otomatik çerez taraması, renk ayarları ve düzenlenebilir ziyaretçi metinleri. Lisans ve ücretli sürüm yok.
+- **Yeni kısa kodlar:** `[kvkk_yurtdisi_aktarim]` ve `[kvkk_veri_talep_formu]`.
+- **Ayarlar yeni yerde:** sol menüde **KVKK** (`admin.php?page=kvkk-eklentisi`). Eski adresler (Ayarlar → KVKK Ayarları ve KVKK Pro'nun `page=kvkk-pro` adresi) buraya yönlendiriliyor.
+- **1.0.x'ten gelenler:** metinler, seçili sayfalar ve ziyaretçilerin önceki "kabul" çerezi korunuyor.
+- **KVKK Pro'dan gelenler:** ayarlar, rıza kayıtları ve veri talepleri olduğu gibi kalıyor (aynı kayıtlar kullanılıyor). Geçişten sonra KVKK Pro silinirken ortak ayarlar ve rıza tablosu korunuyor; eski lisans kayıtları temizleniyor.
+- Eklentiler ekranındaki "Pro Sürüm" bağlantısı kaldırıldı.
+- KVKK Pro 1.0.0–1.5.3 sürüm geçmişi ayrı (arşiv) depoda.
+
 ### 1.0.7
 - **Hata:** KVKK Pro etkinken ücretsiz sürüm etkinleştirilince ölümcül hata oluşuyordu. Ücretsiz sürüm artık çalışmadan geri çekiliyor ve uyarı gösteriyor.
 - **Hata:** Ücretsiz sürüm silinirken, KVKK Pro kuruluysa ortak ayarlar artık silinmiyor.

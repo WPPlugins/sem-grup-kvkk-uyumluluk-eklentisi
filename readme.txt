@@ -1,44 +1,78 @@
 === SEM GRUP KVKK Uyumluluk Eklentisi ===
 Contributors: semgrup
 Donate link: https://www.semgrup.com
-Tags: privacy, cookies, compliance, kvkk, tourism
+Tags: kvkk, cookie consent, privacy, gdpr, compliance
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.7
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-KVKK texts (privacy notice, cookie policy, cancellation, sustainability, sales terms) via shortcodes or pages, a cookie bar and a consent checkbox.
+Free cookie consent and KVKK toolkit: equal accept/reject, granular consent, script and map blocking, encrypted consent log, data requests.
 
 == Description ==
 
-This plugin helps Turkish hotels and tourism sites surface common legal and informational pages required or expected under local practice (including KVKK-related notices), without replacing legal advice.
+This plugin helps Turkish companies, online shops, hotels, associations and other sites meet KVKK (the Turkish personal data protection law) obligations around cookies and personal data: not just display legal text, but actually enforce and record consent. Everything is free; there is no paid edition and no license key.
 
-**Features**
+**Consent banner**
 
-* Shortcodes for privacy / KVKK notice, privacy policy, cookie policy, cancellation & refund rules, sustainability text, and general sales & service terms
+* **Accept / Reject** with identical styling (an unequal reject button is the kind of "dark pattern" that can invalidate consent); button and banner colours are configurable, button text colour is picked automatically for contrast
+* **Category-based (granular) consent**: Necessary (always on) / Analytics / Marketing, with a "Manage preferences" panel — a single "accept everything" checkbox is not purpose-specific consent
+* A persistent **"Cookie settings" button** so a visitor can change their mind just as easily as they gave consent
+* **Script blocking**: third-party scripts (Analytics, ad pixels, …) render as inert `<script type="text/plain">` tags and only activate — live, no page reload — once the matching category is consented to. A `kvkk_plugin_gated_scripts` filter gates any `wp_enqueue_script()` handle
+* **Maps and external content blocking**: Google Maps — and, optionally, YouTube / Vimeo — embeds are held back behind a placeholder with a "Show content" button until the visitor consents to the "Maps & external content" category. Works on post content, page builders and theme widgets alike (the whole front-end output is filtered), and is cache-safe
+* Optional **built-in Google Analytics (GA4)** integration (just paste a Measurement ID) plus **Google Consent Mode v2** signals, both gated the same way
+* **Automatic cookie/script scanner** (KVKK → Çerez Taraması): crawls your own site, detects cookies and ~15 known third-party services (Google, Meta, Hotjar, TikTok, LinkedIn, HubSpot, …), and suggests a category — a starting point for your policy text, not a substitute for review
+
+**Proof and data rights**
+
+* **Encrypted, append-only consent log** (AES-256-CBC, hashed IP/user agent): every banner choice and submitted `[kvkk_checkbox]` is actually recorded, with a read-only **KVKK → Rıza Kayıtları** screen (search, a 30-day summary report, and a one-click printable/PDF proof page per record)
+* A request to be forgotten **unlinks** a record from the person rather than deleting it — the row remains as proof that consent was given at a given time
+* Configurable **retention period** (default 24 months): older records are permanently deleted by a nightly scheduled task
+* **Built into WordPress's own privacy tools**: Tools → Export/Erase Personal Data finds and unlinks matching consent records; a `kvkk_privacy_export_items` / `kvkk_privacy_erase_result` filter lets other plugins add their own KVKK-relevant data to the same request
+* A dedicated **`[kvkk_veri_talep_formu]`** data-subject request form (name, email, request type, identity note, details) with identity-verification fields and automatic 30-day SLA tracking — the KVKK Board's own application procedure, which is different from (and not covered by) WordPress's generic privacy tools
+
+**Content**
+
+* **Contact Form 7**: put `[kvkk_checkbox]` inside a CF7 form. It is validated on the server, and the consent is logged with the form's email address so it shows up in export/erase requests. `[kvkk_checkbox optional]` makes it optional
+* Shortcodes for privacy / KVKK notice, privacy policy, cookie policy, cancellation & refund rules, sustainability text, general sales & service terms, and cross-border data transfer disclosure
 * Optional **page linking**: compose content in the block or classic editor and select those pages in settings; shortcodes render `the_content` when a page is set
-* **Cookie notice bar** with accept button (cookie stored client-side)
-* **Consent checkbox** shortcode for forms
-* **Multilingual-ready settings** (Turkish / English by default) with Polylang and WPML language detection when available
+* **Multilingual settings** (English / Turkish by default) with Polylang and WPML language detection. Every visitor-facing text — banner buttons, category names, placeholder, data-request form — is editable per language; a Turkish site shows Turkish defaults out of the box
+* Legal texts are edited with the WordPress visual editor (headings, bold, lists, links)
 
 **Important**
 
 This plugin does not provide legal services. Have your texts reviewed by qualified counsel.
 
-= Looking for more? =
+== External services ==
 
-A paid Pro edition ("SEM GRUP KVKK Uyumluluk Eklentisi Pro") adds granular cookie consent (accept/reject/manage), script and map/video blocking until consent, Contact Form 7 consent, an encrypted consent log wired into WordPress's privacy tools, and a KVKK data-request form with 30-day SLA tracking. It is a separate plugin (folder `kvkk-uyumluluk-pro`) and is not distributed on WordPress.org. After purchase, SEM GRUP sends you the plugin ZIP and a license key. Upload the ZIP via **Plugins → Add New → Upload Plugin**, activate it, and activate your license on the plugin's own license screen. Your existing settings are kept. You do not need to run both: while Pro is active the free version does not run, and you can deactivate and delete it without losing your settings. See [semgrup.com](https://semgrup.com/temalar-eklentiler/sem-grup-kvkk-uyumluluk-eklentisi-pro-surum/) for details. This plugin remains fully functional on its own without it.
+This plugin connects to an external service only when you turn it on:
+
+* **Google Analytics 4 (Google Tag Manager script)**: if you enter a GA4 Measurement ID under KVKK → Ayarlar, the plugin adds Google's `gtag.js` script from `https://www.googletagmanager.com/` to your pages. The script is held back and only loads after a visitor accepts the "Analytics" cookie category. Once loaded, Google receives the visitor's page views, IP address and browser information as described in Google's documentation. If you leave the Measurement ID empty, nothing is loaded. Google Terms of Service: https://policies.google.com/terms , Privacy Policy: https://policies.google.com/privacy
+
+The **cookie scanner** (KVKK → Çerez Taraması) only requests pages of your own site to see which cookies and third-party scripts they set; it does not send data to any other server. It runs once a day by default and can also be started manually.
+
+No other data leaves your site. The consent log and data requests are stored, encrypted, in your own database.
 
 == Installation ==
 
-1. Upload a ZIP whose root folder is named `sem-grup-kvkk-uyumluluk-eklentisi` and contains `kvkk-plugin.php`, `uninstall.php`, `readme.txt`, and the `assets` (CSS/JS only) and `languages` directories, via **Plugins → Add New → Upload Plugin**, or install via FTP/SFTP into `wp-content/plugins/`.
+1. Install the plugin from **Plugins → Add New** (search for "SEM GRUP KVKK"), or upload the ZIP via **Plugins → Add New → Upload Plugin**.
 2. Activate the plugin through the **Plugins** screen.
-3. Go to **Settings → KVKK Ayarları** (settings page title may appear in Turkish) and enter your texts or choose pages per language.
-4. Add shortcodes to the relevant pages (for example `[kvkk_gizlilik]`, `[kvkk_aydinlatma]`).
+3. Go to **KVKK → Ayarlar** in the admin menu (also reachable from the "Ayarlar" link on the Plugins screen) and enter your texts or choose pages per language.
+4. Add shortcodes to the relevant pages (for example `[kvkk_aydinlatma]`, `[kvkk_gizlilik]`, `[kvkk_cerez_politikasi]`, `[kvkk_veri_talep_formu]`).
+
+**Moving from the old "KVKK Pro" plugin:** deactivate KVKK Pro first, then install and activate this plugin. Your settings, consent log and data requests are kept, because both use the same storage. You can then delete KVKK Pro from the Plugins screen; this plugin protects your settings and consent log while it is being deleted.
 
 == Frequently Asked Questions ==
+
+= Is there a paid version? =
+
+No. As of 2.0.0 every feature, including the consent log, the data-request form and the cookie scanner, is in this free plugin. The former paid "KVKK Pro" plugin is discontinued.
+
+= I used version 1.0.x. What happens when I update? =
+
+Your texts and page selections are kept. The settings screen moves from Settings → KVKK Ayarları to a top-level **KVKK** menu (the old address redirects). The cookie bar gets separate Accept / Reject / Manage buttons and categories; visitors who already accepted under 1.0.x are not asked again.
 
 = Does this work on single-language sites? =
 
@@ -52,16 +86,23 @@ Polylang (`pll_current_language`) and WPML (`ICL_LANGUAGE_CODE` / `wpml_current_
 
 No. Defaults are placeholders only. You must supply your own content and obtain professional legal review.
 
-= Is there a paid Pro version? =
-
-Yes. "SEM GRUP KVKK Uyumluluk Eklentisi Pro" is a paid, separate plugin with granular consent, script and map blocking, an encrypted consent log, Contact Form 7 support, and a KVKK data-request workflow. It is not distributed on WordPress.org: after purchase, SEM GRUP sends you the ZIP and a license key. Do not upload it over this plugin; install it as its own plugin and activate the license on its license screen. Your settings carry over. See https://semgrup.com/temalar-eklentiler/sem-grup-kvkk-uyumluluk-eklentisi-pro-surum/ for details.
-
 == Screenshots ==
 
-1. Settings screen with text fields and language selector.
-2. Cookie notice bar on the front end.
+1. KVKK settings screen with language selector and editable texts.
+2. Cookie banner on the front end with equal Accept / Reject / Manage buttons.
+3. The Manage panel with cookie categories.
+4. Consent log with proof records.
+5. Data requests screen with 30-day tracking.
 
 == Changelog ==
+
+= 2.0.0 =
+* Every feature of the former paid "KVKK Pro" is now included for free: equal Accept / Reject / Manage buttons, cookie categories, script blocking, map and video embed blocking, Google Consent Mode v2 and optional GA4, an encrypted consent log with a proof screen and retention period, WordPress privacy tools integration, a `[kvkk_veri_talep_formu]` data-request form with 30-day tracking, Contact Form 7 consent, an automatic cookie scanner, colour settings and editable visitor texts.
+* New shortcodes: `[kvkk_yurtdisi_aktarim]` (cross-border data transfer disclosure) and `[kvkk_veri_talep_formu]`.
+* Settings moved to a top-level **KVKK** menu; the old Settings → KVKK Ayarları address redirects.
+* Existing 1.0.x texts, page selections and visitor consent cookies are kept.
+* Sites moving from KVKK Pro keep their settings, consent log and data requests; deleting KVKK Pro afterwards no longer removes the shared settings or the consent log.
+* Removed the "Pro Sürüm" link from the Plugins screen.
 
 = 1.0.7 =
 * Fixed: activating this plugin while KVKK Pro was active caused a fatal error. The free version now stays idle and shows a notice instead.
@@ -103,6 +144,9 @@ Yes. "SEM GRUP KVKK Uyumluluk Eklentisi Pro" is a paid, separate plugin with gra
 * Initial release: shortcodes, cookie bar, consent checkbox, settings UI.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+Major update: cookie categories, encrypted consent log and data-request form added for free; settings moved to the KVKK menu. Your texts are kept. Please review the cookie bar after updating.
 
 = 1.0.7 =
 Prevents a fatal error and settings loss when KVKK Pro is installed on the same site.

@@ -1,0 +1,225 @@
+/*
+ * KVKK > Ayarlar sekmesi: bölümler kart, geniş ekranda iki sütun.
+ * Yalnızca toplevel_page_kvkk-eklentisi ekranında yüklenir.
+ */
+.kvkk-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.kvkk-settings-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.kvkk-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 4px 16px 16px;
+    margin-top: 16px;
+    box-sizing: border-box;
+}
+
+.kvkk-settings-col .kvkk-card {
+    margin-top: 0;
+}
+
+.kvkk-settings-grid + .kvkk-card {
+    margin-top: 16px;
+}
+
+.kvkk-card > h2,
+.kvkk-card--details > summary h2 {
+    font-size: 15px;
+    margin: 12px 0 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0f0f1;
+}
+
+.kvkk-card__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.kvkk-card--split .kvkk-card__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+}
+
+.kvkk-field {
+    min-width: 0;
+}
+
+.kvkk-field__title {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.kvkk-field .large-text,
+.kvkk-field .regular-text,
+.kvkk-field textarea {
+    width: 100%;
+    max-width: 100%;
+}
+
+.kvkk-field select {
+    max-width: 100%;
+}
+
+.kvkk-field .description {
+    margin-top: 4px;
+}
+
+.kvkk-card--details > summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.kvkk-card--details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.kvkk-card--details > summary h2::before {
+    content: "\25B8";
+    display: inline-block;
+    width: 1.2em;
+    transition: transform 0.15s;
+}
+
+.kvkk-card--details[open] > summary h2::before {
+    transform: rotate(90deg);
+}
+
+/* Başlıktaki sürüm numarası (tıklayınca sayfa dibindeki sürüm geçmişine iner). */
+.kvkk-version {
+    font-size: 13px;
+    font-weight: 400;
+    color: #646970;
+    text-decoration: none;
+}
+
+.kvkk-version:hover,
+.kvkk-version:focus {
+    color: #2271b1;
+    text-decoration: underline;
+}
+
+.kvkk-changelog {
+    margin-top: 32px;
+}
+
+.kvkk-changelog__version {
+    border-top: 1px solid #f0f0f1;
+    padding: 8px 0;
+}
+
+.kvkk-changelog__version > summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.kvkk-changelog__version ul {
+    list-style: disc;
+    margin: 8px 0 4px 20px;
+}
+
+.kvkk-changelog__version li {
+    margin-bottom: 4px;
+}
+
+/* Renk ayarları: etiket + seçici + açıklama, üstte canlı önizleme. */
+.kvkk-color-row {
+    margin: 0 0 14px;
+}
+
+.kvkk-color-row__label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.kvkk-color-preview {
+    /* Ön yüzdeki varsayılanlar (assets/kvkk-plugin.css ile aynı); JS günceller. */
+    --kvkk-accent: #1e7e34;
+    --kvkk-accent-hover: #19672b;
+    --kvkk-accent-text: #fff;
+    --kvkk-banner-bg: rgba(0, 0, 0, 0.85);
+    --kvkk-banner-text: #fff;
+    margin: 0 0 16px;
+}
+
+.kvkk-color-preview__label {
+    font-size: 12px;
+    color: #646970;
+    margin-bottom: 4px;
+}
+
+.kvkk-color-preview__page {
+    position: relative;
+    background: repeating-linear-gradient(45deg, #f6f7f7, #f6f7f7 10px, #fff 10px, #fff 20px);
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    padding: 48px 8px 8px;
+}
+
+.kvkk-color-preview__banner {
+    background: var(--kvkk-banner-bg);
+    color: var(--kvkk-banner-text);
+    padding: 10px 12px;
+    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.kvkk-color-preview__actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.kvkk-color-preview__manage,
+.kvkk-color-preview__button {
+    border: 2px solid currentColor;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.kvkk-color-preview__button {
+    background: var(--kvkk-accent);
+    border-color: var(--kvkk-accent);
+    color: var(--kvkk-accent-text);
+    min-width: 6em;
+    text-align: center;
+}
+
+.kvkk-color-preview__reopen {
+    position: absolute;
+    left: 8px;
+    top: 10px;
+    background: var(--kvkk-banner-bg);
+    color: var(--kvkk-banner-text);
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+}
+
+@media (max-width: 1100px) {
+    .kvkk-settings-grid,
+    .kvkk-card--split .kvkk-card__fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
